@@ -70,6 +70,12 @@ It holds descriptions, not code. The code is in [pull requests](https://github.c
 
 We don't merge these pull requests. They're where your work gets reviewed before you send it to OpenAudit.
 
+## Want us to run your experiment?
+
+Take your design through the **Experimentation Wizard** first. It asks you questions in three rounds: the claim and controls, the data and noise, and the metric and readout. You answer them, and your agent helps you improve the design between rounds. The [guide](agents.md) walks your agent through it.
+
+The aim is **auto-run**: an experiment that has been through the wizard runs on our hardware without waiting for someone to approve it. Auto-run isn't on for OpenAudit yet. For now, a person at Stationhouse decides on each run, and you ask for one as described below.
+
 ## Ask for compute
 
 Do a small test run first. Then fill in the compute part of your pull request: the exact command, the hardware or API model, and a cost estimate. If we approve it, we run it and post the results on the pull request for you to add to your branch.

@@ -14,6 +14,7 @@ Commands, models, results and cost so far.
 
 ## Compute request (delete this part if you don't need any)
 
+- Experimentation Wizard: `Design-Session: ds_...` (or say that you haven't done it)
 - Commit to run:
 - Exact command:
 - GPU or API model:

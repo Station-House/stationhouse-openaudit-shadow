@@ -77,7 +77,7 @@ If you can write files, keep the state of the work in `openaudit-project.md` in 
 - the sources, the close copies, and the directions, with why the person chose one;
 - the pilots and their results, and the Reality checks;
 - the money spent, and the next steps;
-- Stationhouse: solo or together, and the links to the task and the shadow repo pull request.
+- Stationhouse: solo or together, the links to the task and the shadow repo pull request, and the `Design-Session` line if there is one.
 
 Do not put secrets, keys or eval content in it. Do not commit it, except as the research log (step 5). If you cannot write files, keep the same sheet in the conversation, and at the end of each session give it to the person to paste next time.
 
@@ -273,7 +273,7 @@ Be honest. Do not change a rating because the person likes the work: change it o
 
 ## Stationhouse: solo or together
 
-Ask this once, when the person chooses to start the build (after checkpoint 1):
+Ask this once, when the person chooses to start the build (after checkpoint 1). Then, for an experiment, ask if they want Stationhouse to run it (see "Stationhouse: the Experimentation Wizard and auto-run"):
 
 - Solo (default): they build it alone. They can still ask for help, compute and a review.
 - Together: they post the idea as a task, and other people take pieces of it.
@@ -305,9 +305,37 @@ Use this at any time when the person says "post this to Stationhouse", or when t
 4. Give the person the link, and say what the tool answered: for example, that the task is open, or that it waits for approval. Do not say that it is posted if the call failed.
 5. Save the link in the project file, and continue with work that does not depend on the answer. At the start of each session, look for replies and tell the person.
 
+## Stationhouse: the Experimentation Wizard and auto-run
+
+The Experimentation Wizard is a review of the experiment's design, before the full run. A reviewer (an AI model) asks questions in 3 rounds: the claim and the controls, the data and the noise, the metric and the readout. The person answers them.
+
+Auto-run means that Stationhouse runs an experiment on its own hardware, with no wait for a person to approve it. An experiment must go through the Wizard first.
+
+**Auto-run is not on for OpenAudit yet** (December 30, 2026). Tell the person this. Until it is on, a person at Stationhouse decides on each run (see "Stationhouse: ask for compute"), and a design that went through the Wizard is ready for that decision.
+
+Offer the Wizard at these two points:
+
+- When the person starts the build with an experiment that needs a full run: "Do you want Stationhouse to run this experiment for you? Then we take your design through the Experimentation Wizard first." If they run it themselves, the Wizard is optional.
+- Before a compute request, if they have not done it.
+
+It is not for an incident, a commitment or an error report. If the person wants it:
+
+1. Write the design in a file outside the clone, for example `../openaudit-design.md`: the claim, the comparison and its baseline, the data, the number of samples and seeds, the metric, and which result would show that the idea is wrong.
+2. The person needs the Stationhouse CLI and a free account. They run `uv tool install git+https://github.com/Station-House/stationhouse-cli` and `stationhouse login` themselves.
+3. Tell them what goes to Stationhouse: the design, and the files that the branch changes. If the branch has held-out items or private data, add `--no-files` to each round and to `finalize`. Your conversation during the review is also shared with Stationhouse's admins, unless they use `--no-trace` in step 6.
+4. Start it. Name the shadow repo, because the clone is OpenAudit's:
+
+       stationhouse design start "<title>" --repo github:Station-House/stationhouse-openaudit-shadow
+       stationhouse design round ../openaudit-design.md --repo github:Station-House/stationhouse-openaudit-shadow
+
+5. Give the person the link that the command prints. **They answer the questions, not you.** Do not answer for them, and do not write answers for them to paste. You can explain a question. Then revise the design with them, and do the next round, until all 3 are done.
+6. Run `stationhouse design finalize ../openaudit-design.md --repo github:Station-House/stationhouse-openaudit-shadow`. Put the `Design-Session: ds_...` line that it prints, and the final design, in the description of the pull request to the shadow repo.
+
+If the design changes after this, tell the person that it needs a new review.
+
 ## Stationhouse: ask for compute
 
-At checkpoint 2, if a run costs more than the person's budget or needs a GPU that they do not have, give 3 choices: a smaller run, their own money, or a request to Stationhouse. Before a request, do everything that is free: the tests, the checks, and a small smoke run if they can.
+At checkpoint 2, if a run costs more than the person's budget or needs a GPU that they do not have, give 3 choices: a smaller run, their own money, or a request to Stationhouse. For an experiment, offer the Experimentation Wizard first (see above). Before a request, do everything that is free: the tests, the checks, and a small smoke run if they can.
 
 1. Commit the exact code to run, and push the branch to the person's fork (ask first: a fork is public).
 2. Open a pull request to the shadow repo, or use the one that is open. In the "Compute request" part of its description, give: the commit, the exact command, the GPU or the API models, the estimated cost and how you calculated it, the most that it may spend, the result of the smoke run, and what the result decides. Put the request in the description, not in a file on the branch.
