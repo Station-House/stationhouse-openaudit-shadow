@@ -60,7 +60,7 @@ Want to join something? Look through the workshop folder below.
 
 [`work-in-progress/`](work-in-progress/) is the public record of what people are working on. Each task gets a short page with the idea, who's on it, how far along it is and what help they want.
 
-A job copies the pages from the public task board a few times a day. So what you write in a task's title and description also appears here with your public name, and the history keeps it.
+A job copies the pages from the public task board a few times a day. So what you write in a task's title and description also appears here with your public name, and the history keeps it. The same goes for your public name when you take a task that somebody else wrote.
 
 The folder holds descriptions, not code. The code is in [pull requests](https://github.com/Station-House/stationhouse-openaudit-shadow/pulls).
 
