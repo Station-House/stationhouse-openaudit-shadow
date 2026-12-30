@@ -18,4 +18,6 @@ A job copies the pages from the public tasks of the [OpenAudit project](https://
   - **Track:** solo or collaboration
   - **Help wanted:** what someone else could do
 
-To change a page, comment on the task: once it's open, only a project lead can edit its text. If a task is hidden or deleted there, its page goes at the next copy, but this repo's history keeps the old text. A task whose text looks like it holds a key gets no page.
+To change a page, change the task. If you wrote it, you can edit its title, description and milestone yourself while nobody else is on it and it isn't in review or finished. After that, ask a project lead in a comment on the task. A lead also has to change the text of a subtask.
+
+The next copy brings the change here, but this repo's history keeps the old text. If a task is hidden or deleted there, its page goes at the next copy, and the history keeps that too. A task whose text looks like it holds a key gets no page.
