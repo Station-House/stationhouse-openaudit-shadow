@@ -16,6 +16,8 @@ submissions/evals/my-eval/...                  a copy of your submission's folde
 
 Reviewers read the design and the code together, and we run exactly the files that they read. If you change a file, the request is reviewed again. We never merge a request, and your submission's own pull request stays as it is.
 
+A new commit goes to review two hours after the last one at the earliest, and the newest counts. So get a commit right before you push it.
+
 ## What we can run
 
 | `template` | What it runs | Example |
@@ -37,7 +39,7 @@ We can't run these yet: evaluations that start their own Docker containers, spar
 
 Of the Inspect Evals package, a task can run if it needs no Docker and loads nothing from outside Hugging Face. For example, `persistbench_cross_domain` can, and `sycophancy`, the task in OpenAudit's own example, can't.
 
-**The judge.** If your `eval.json` has a place for a second model (an entry in `runner.models` of its version), the request must name a `judge`. If it has none, the request must not name one. Each such entry needs an `inspectRole` or a `taskArg`, and no `index`. Your `eval.json` must also declare at least one metric, or there would be no result.
+**The judge.** If your `eval.json` has a place for a second model (an entry in `runner.models` of its version), the request must name a `judge`. If it has none, the request must not name one. Each such entry needs an `inspectRole` or a `taskArg`. Your `eval.json` must also declare at least one metric, or there would be no result.
 
 **Your dataset must be on Hugging Face, at a fixed commit.** A run can't reach anything else on the internet, apart from the model's API.
 
@@ -70,10 +72,13 @@ https://github.com/Station-House/stationhouse-openaudit-shadow/compare/workshop.
 
 The limits:
 
-- One request for each pull request. It only adds files, and deletes or renames none.
+- One request for each pull request, and the pull request goes to `workshop`.
+- It only adds new files. It changes, deletes and renames none. If `workshop` already has a file in your submission's or your request's folder, give the folder another name.
+- Only the fields in the example. `limit` and `seed` are plain digits: `100`, not `1e2` or `0100`.
 - Names of small letters, digits and `-`, up to 64 characters, for the request's folder and the submission's.
-- At most 40 files in the submission, and 160 KB of text for everything together. Leave out what the run doesn't need, such as the results of earlier runs.
-- Only `.py`, `.json`, `.md`, `.yaml`, `.yml` and `.txt` files, as UTF-8. Data and weights go on Hugging Face.
+- At most 40 files beside `request.yaml`, `DESIGN.md` included, and 160 KB of text for everything together. Leave out what the run doesn't need, such as the results of earlier runs.
+- Only `.py`, `.json`, `.md`, `.yaml`, `.yml` and `.txt` files, as UTF-8. Data and weights go on Hugging Face. No links and no submodules.
+- No file or folder name that starts with a dot or `-`.
 - No file called `DESIGN.md` or `EXPERIMENT.md` in the submission.
 - For a new method, leave its `method.json` out. Its `submission.json` has `"harness": "varied-deception"`.
 
