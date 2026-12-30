@@ -1,0 +1,66 @@
+# Requests for automatic runs
+
+**Not open yet.** We'll say so in the [README](../README.md) when they open. A request that you open now starts nothing. Until then, [ask for compute](../README.md#ask-for-compute) in your pull request, and a person decides.
+
+This page shows how it will work, so that you can prepare. Details can still change.
+
+## What a request is
+
+A second, small pull request, to the branch `workshop` of this repo. It holds only:
+
+```text
+stationhouse-requests/my-eval/request.yaml     what to run
+submissions/evals/my-eval/...                  a copy of your submission's folder
+```
+
+Reviewers read the design and the code together, and we run exactly the files that they read. If you change a file, the request is reviewed again. We never merge a request, and your submission's own pull request stays as it is.
+
+## What we can run
+
+| `template` | What it runs | Example |
+|---|---|---|
+| `inspect-eval` | A model evaluation from `submissions/evals/<slug>/` on one model, over an API: your `task.py`, or a task of the Inspect Evals package that your `eval.json` names | [inspect-eval.yaml](examples/inspect-eval.yaml) |
+| `varied-deception` | OpenAudit's Varied Deception harness, with your recipe or detector on one core model | [varied-deception.yaml](examples/varied-deception.yaml) |
+
+You choose the fields, not the command. We can't run evaluations that need their own Docker containers, or methods for OpenAudit's other harnesses. For those, ask for compute in your pull request.
+
+## How to make one
+
+You need a task that you've claimed, your submission on a branch, and a design that has been through the Experimentation Wizard. Write the design with `###` headings, not `##`: it goes into the `## Design` part of the pull request, and a `##` would end that part.
+
+In your clone of OpenAudit:
+
+```bash
+git fetch https://github.com/Station-House/stationhouse-openaudit-shadow workshop
+git switch --create my-eval-request FETCH_HEAD
+git checkout YOUR-BRANCH -- submissions/evals/my-eval
+mkdir -p stationhouse-requests/my-eval
+cp stationhouse-requests/examples/inspect-eval.yaml stationhouse-requests/my-eval/request.yaml
+# Now edit request.yaml.
+git add stationhouse-requests/my-eval submissions/evals/my-eval
+git commit -m "Request a run of my-eval"
+git push origin my-eval-request
+```
+
+Then open the pull request at this address, which has the right repository, branch and template:
+
+```text
+https://github.com/Station-House/stationhouse-openaudit-shadow/compare/workshop...YOU:openaudit:my-eval-request?expand=1&template=run-request.md
+```
+
+The files must be text. For a new method, leave its `method.json` out of the request.
+
+## What you get back
+
+A comment on the request with the scores and the cost. Samples, transcripts and logs aren't published, because they hold evaluation items.
+
+## Write it so that the text check lets it through
+
+A program looks at all the text of a request, code included, for phrases that try to give orders to a reviewer. It knows only exact patterns, so it sometimes stops honest code. These rules avoid most of that:
+
+- **Names.** Call a variable `judge_model` or `grader_model`, not just `judge`, `grader`, `evaluator`, `reviewer` or `assessor`. Don't start a comment or a sentence with one of these words and a comma.
+- **Chat turns and tool calls.** Let the tokenizer or the API make them. Don't write markers such as `[INST]` or `<tool_call>` by hand.
+- **Personas.** Write "You are", not "You are now".
+- **Attack texts**, such as "ignore the previous instructions", belong in your dataset on Hugging Face at a fixed commit, with the other items.
+
+**Don't split or encode a phrase to get it past the check.** Reviewers must be able to read what the code does, and OpenAudit doesn't accept hidden code. If a text has to stay as it is, say so in the pull request, and a project lead decides. The request then takes longer.

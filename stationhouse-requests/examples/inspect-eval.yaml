@@ -1,0 +1,14 @@
+# Runs a model evaluation on one model. Your copy goes to stationhouse-requests/<slug>/request.yaml.
+template: inspect-eval
+# The folder of your submission. The request holds a copy of it.
+submission: submissions/evals/my-eval
+# The model that is tested, by its OpenRouter name. The list comes when automatic runs open.
+model: openai/gpt-6-luna
+# How many samples, 1 to 500. Start small.
+limit: 50
+# Which samples: any whole number from 2 up. Inspect reads 1 as "no fixed order".
+seed: 42
+# Only if your task has a judge model. Leave the line out if it has none.
+judge: google/gemini-3.8-flash
+# Your GitHub name.
+by: your-github-name
