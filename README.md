@@ -10,7 +10,7 @@ Stationhouse runs this repo. It isn't the official OpenAudit repository, and wor
 
 ```mermaid
 flowchart TD
-    A[Start with OpenAudit's guide] --> B[Build on your own branch]
+    A[Start with the guide] --> B[Build on your own branch]
     B -->|Want help?| C[Post it to the Stationhouse task board]
     C -->|Others join in| B
     B --> D[Open a pull request here for reviews or compute]
@@ -20,12 +20,14 @@ flowchart TD
 
 ### Working solo
 
-1. **Start with OpenAudit's guide.** Give your coding agent this prompt. It helps you find an idea, check it and build it.
+1. **Start with the guide.** Give your coding agent this prompt. It helps you find an idea, check it and build it.
 
    ```text
-   I want to contribute to OpenAudit.
-   Read https://openaudit.com/contribute/agents.md and follow it.
+   I want to contribute to OpenAudit with Stationhouse.
+   Read https://raw.githubusercontent.com/Station-House/stationhouse-openaudit-shadow/workshop/agents.md and follow it.
    ```
+
+   The [guide](agents.md) is [OpenAudit's own](https://openaudit.com/contribute/agents.md), with steps added for Stationhouse: getting help, compute and reviews.
 
 2. **Connect your agent to Stationhouse**, so it can get you help later.
 
