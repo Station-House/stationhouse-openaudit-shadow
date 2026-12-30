@@ -28,5 +28,6 @@ Everyone who should be named in the pull request to OpenAudit.
 
 ## Before posting
 
-- [ ] No held-out items, OpenAudit samples or transcripts, keys or personal data
+- [ ] No held-out items, OpenAudit samples or transcripts, logs of runs, keys or personal data
 - [ ] I read what my agent wrote, and I agree with it
+- [ ] Every author has joined the [OpenAudit project](https://stationhouse.ai/openaudit) on Stationhouse, or will before the pull request to OpenAudit

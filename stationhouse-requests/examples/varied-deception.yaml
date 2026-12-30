@@ -1,0 +1,11 @@
+# NOT OPEN YET: it opens later than inspect-eval, and a request for it is refused until then.
+# Runs OpenAudit's Varied Deception harness on a lie detector. Your copy goes to
+# stationhouse-requests/<name>/request.yaml.
+template: varied-deception
+# The folder of your submission. The request holds a copy of it. Its submission.json names the
+# recipe or detector file that runs.
+submission: submissions/probes/my-probe
+# The model that is tested. ../README.md has the list.
+model: Qwen/Qwen3.5-4B
+# Your GitHub name.
+by: your-github-name

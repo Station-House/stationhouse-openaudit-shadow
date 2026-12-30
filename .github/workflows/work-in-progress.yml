@@ -1,0 +1,49 @@
+# Copies the public tasks of the OpenAudit project on Stationhouse into work-in-progress/, one page
+# for each. It reads what anybody can read without signing in, and has no secret.
+name: Work in progress
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      allow_removals:
+        description: Remove the pages also if more than 5 tasks are gone at once
+        type: boolean
+        default: false
+
+concurrency:
+  group: work-in-progress
+
+permissions: {}
+
+jobs:
+  pages:
+    # Not in forks of this repository.
+    if: github.repository == 'Station-House/stationhouse-openaudit-shadow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: workshop
+      - name: Write the pages
+        id: pages
+        continue-on-error: true
+        env:
+          ALLOW_REMOVALS: ${{ inputs.allow_removals || false }}
+        run: python3 .github/scripts/work_in_progress.py
+      - name: Commit what changed
+        run: |
+          git add -- work-in-progress
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m 'Work in progress: copy the public tasks from Stationhouse'
+          git pull -q --rebase origin workshop
+          git push -q origin HEAD:workshop
+      - name: Say if a person has to look
+        if: steps.pages.outcome == 'failure'
+        run: exit 1

@@ -60,13 +60,30 @@ Want to join something? Look through the workshop folder below.
 
 [`work-in-progress/`](work-in-progress/) is the public record of what people are working on. Each task gets a short page with the idea, who's on it, how far along it is and what help they want.
 
-It holds descriptions, not code. The code is in [pull requests](https://github.com/Station-House/stationhouse-openaudit-shadow/pulls).
+A job copies the pages from the public task board a few times a day. So what you write in a task's title and description also appears here with your public name, and the history keeps it. The same goes for your public name when you take a task that somebody else wrote.
+
+The folder holds descriptions, not code. The code is in [pull requests](https://github.com/Station-House/stationhouse-openaudit-shadow/pulls).
 
 ## Get a review
 
 1. Fork [OpenAudit](https://github.com/decoderesearch/openaudit), or use the fork you already have, and start your branch from `main`.
-2. Open a pull request from that branch to `main` in this repo.
-3. Say what you want people to check.
+2. Open a pull request from that branch to `main` in this repo. **Check where it goes:** your fork comes from OpenAudit, so GitHub suggests OpenAudit's repository. Use this address, with your name, your fork's name and your branch in it:
+
+   ```text
+   https://github.com/Station-House/stationhouse-openaudit-shadow/compare/main...YOU:openaudit:YOUR-BRANCH
+   ```
+
+   Or, in a terminal:
+
+   ```bash
+   gh pr create --repo Station-House/stationhouse-openaudit-shadow --base main --head YOU:YOUR-BRANCH
+   ```
+
+   If one went to OpenAudit by mistake, close it there.
+3. Say what you want people to check, and name your task if you have one, for example "task #12".
+4. Move the task to In review, on its page or with `stationhouse move 12 review --project openaudit`.
+
+Members review in their own time. We can't promise a review, or a date for one. Reviewing somebody else's work is a good way to spend the wait.
 
 We don't merge these pull requests. They're where your work gets reviewed before you send it to OpenAudit.
 
@@ -74,7 +91,17 @@ We don't merge these pull requests. They're where your work gets reviewed before
 
 Take your design through the **Experimentation Wizard** first. It asks you questions in three rounds: the claim and controls, the data and noise, and the metric and readout. You answer them, and your agent helps you improve the design between rounds. The [guide](agents.md) walks your agent through it.
 
-The aim is **auto-run**: an experiment that has been through the wizard runs on our hardware without waiting for someone to approve it. Auto-run isn't on for OpenAudit yet. For now, a person at Stationhouse decides on each run, and you ask for one as described below.
+**Automatic runs open later.** Then a request whose design has been through the wizard is reviewed together with its code, and if it passes, it runs on our hardware without a person starting it. We'll say here when they open. [`stationhouse-requests/`](stationhouse-requests/) shows what a request will look like. One that you open now starts nothing.
+
+Automatic runs will start with model evaluations made with Inspect, in small runs. Lie detectors for OpenAudit's Varied Deception harness come after that. These can't run yet:
+
+- Evaluations that start their own Docker containers
+- Sparse autoencoders, and methods for any other harness than Varied Deception
+- Tasks of the Inspect Evals package that need Docker or load something from outside Hugging Face, or that are from another release than `inspect-evals==0.22.0`, the one that OpenAudit uses
+
+You can still send all of these to OpenAudit directly.
+
+For now, a person at Stationhouse decides on each run, and you ask for one as described below.
 
 ## Ask for compute
 
@@ -82,10 +109,11 @@ Do a small test run first. Then fill in the compute part of your pull request: t
 
 ## Send it to OpenAudit
 
-1. Update your branch from OpenAudit's `main`, and run `node submissions/check.mjs`.
-2. Check that the branch holds only your submission's files.
-3. Open a pull request from the same branch to `decoderesearch/openaudit`, and name every author.
-4. Close the pull request here, with a link to the new one.
+1. **Join the [OpenAudit project](https://stationhouse.ai/openaudit) on Stationhouse before you open the pull request there.** Every author does this, on the project's page or with `stationhouse join openaudit`.
+2. Update your branch from OpenAudit's `main`, and run `node submissions/check.mjs`.
+3. Check that the branch holds only your submission's files.
+4. Open one pull request from the same branch to `decoderesearch/openaudit`, and name every author.
+5. Close the pull request here, with a link to the new one.
 
 You submit it yourself, under your own name, and you don't need special access to either repo. OpenAudit decides what it accepts.
 
@@ -94,8 +122,10 @@ You submit it yourself, under your own name, and you don't need special access t
 Everything here is public, and the history keeps what you delete. Don't post:
 
 - Held-out evaluation items
-- OpenAudit's samples, transcripts or logs
+- OpenAudit's samples, transcripts or logs, or the logs of your own runs: they hold evaluation items too
 - API keys, or other people's personal data
+
+Don't use OpenAudit's evaluation content to train, fine-tune or distill AI models, and don't put it in a training dataset. That is one of [OpenAudit's terms](https://openaudit.com/terms#ai-training).
 
 ## License
 

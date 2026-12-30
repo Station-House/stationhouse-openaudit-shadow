@@ -1,0 +1,10 @@
+# Keys and local files. This branch has none of OpenAudit's own ignore rules.
+.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+.venv-eval/
+__pycache__/
+.pytest_cache/
+.DS_Store
