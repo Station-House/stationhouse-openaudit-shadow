@@ -332,7 +332,7 @@ Auto-run means that Stationhouse runs an experiment on its own hardware, and no 
 - an evaluation that starts its own Docker containers;
 - a sparse autoencoder, or a method for another harness than `varied-deception`;
 - a task of the Inspect Evals package from another release than `inspect-evals==0.22.0`, OpenAudit's own pin;
-- an evaluation that needs something else from the internet than its model and Hugging Face. Its dataset must be on Hugging Face at a fixed commit: a run can reach nothing else.
+- an evaluation that needs something else from the internet than its model and Hugging Face. Its dataset must be on Hugging Face at a fixed commit: a run can reach nothing else. For now it must also be public, because a run cannot open a gated dataset yet. Do not make a gated or private dataset public for this.
 
 **How to write code for auto-run.** A program checks all the text of a request, code included, for phrases that give orders to a reviewer. It knows only exact patterns, so it sometimes stops honest code. If the person wants to use auto-run later, follow these rules from the start:
 

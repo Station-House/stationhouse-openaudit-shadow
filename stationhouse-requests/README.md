@@ -28,6 +28,8 @@ We can't run these yet: evaluations that start their own Docker containers, spar
 
 **Your dataset must be on Hugging Face, at a fixed commit.** A run can't reach anything else on the internet, apart from the model's API.
 
+For now the dataset must also be public, because a run can't open a gated one yet.
+
 ## How to make one
 
 You need a task that you've claimed, your submission on a branch, and a design that has been through the Experimentation Wizard. Write the design with `###` headings, not `##`: it goes into the `## Design` part of the pull request, and a `##` would end that part.
