@@ -93,6 +93,14 @@ Take your design through the **Experimentation Wizard** first. It asks you quest
 
 **Automatic runs open later.** Then a request whose design has been through the wizard is reviewed together with its code, and if it passes, it runs on our hardware without a person starting it. We'll say here when they open. [`stationhouse-requests/`](stationhouse-requests/) shows what a request will look like. One that you open now starts nothing.
 
+Automatic runs will take model evaluations made with Inspect, and lie detectors for OpenAudit's Varied Deception harness. They can't take these yet:
+
+- Evaluations that start their own Docker containers
+- Sparse autoencoders, and methods for any other harness than Varied Deception
+- Tasks from another release of the Inspect Evals package than `inspect-evals==0.22.0`, the one that OpenAudit uses
+
+You can still send all of these to OpenAudit directly.
+
 For now, a person at Stationhouse decides on each run, and you ask for one as described below.
 
 ## Ask for compute

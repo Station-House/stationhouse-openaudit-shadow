@@ -19,10 +19,14 @@ Reviewers read the design and the code together, and we run exactly the files th
 
 | `template` | What it runs | Example |
 |---|---|---|
-| `inspect-eval` | A model evaluation from `submissions/evals/<slug>/` on one model, over an API: your `task.py`, or a task of the Inspect Evals package that your `eval.json` names | [inspect-eval.yaml](examples/inspect-eval.yaml) |
+| `inspect-eval` | A model evaluation from `submissions/evals/<slug>/` on one model, over an API: your `task.py`, or a task of the Inspect Evals package that your `eval.json` names, from the release `inspect-evals==0.22.0` | [inspect-eval.yaml](examples/inspect-eval.yaml) |
 | `varied-deception` | OpenAudit's Varied Deception harness, with your recipe or detector on one core model | [varied-deception.yaml](examples/varied-deception.yaml) |
 
-You choose the fields, not the command. We can't run evaluations that need their own Docker containers, or methods for OpenAudit's other harnesses. For those, ask for compute in your pull request.
+You choose the fields, not the command.
+
+We can't run these yet: evaluations that start their own Docker containers, sparse autoencoders, and methods for any other harness than Varied Deception. You can still send them to OpenAudit directly.
+
+**Your dataset must be on Hugging Face, at a fixed commit.** A run can't reach anything else on the internet, apart from the model's API.
 
 ## How to make one
 
@@ -63,4 +67,4 @@ A program looks at all the text of a request, code included, for phrases that tr
 - **Personas.** Write "You are", not "You are now".
 - **Attack texts**, such as "ignore the previous instructions", belong in your dataset on Hugging Face at a fixed commit, with the other items.
 
-**Don't split or encode a phrase to get it past the check.** Reviewers must be able to read what the code does, and OpenAudit doesn't accept hidden code. If a text has to stay as it is, say so in the pull request, and a project lead decides. The request then takes longer.
+**Don't split or encode a phrase to get it past the check.** Reviewers must be able to read what the code does, and OpenAudit doesn't accept hidden code. If your evaluation tests such a text and it has to stay in the code, say so in the pull request. A project lead can let it through only for that reason, and the request then takes longer.

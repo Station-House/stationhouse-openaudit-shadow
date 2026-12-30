@@ -325,7 +325,22 @@ The Experimentation Wizard is a review of the experiment's design, before the fu
 
 Auto-run means that Stationhouse runs an experiment on its own hardware, and no person has to start it. The design must go through the Wizard first, and then the request is reviewed together with its code.
 
-**Auto-run is not on for OpenAudit yet** (December 30, 2026). Tell the person this. Do not give them a date: there is none. The README of the shadow repo will say when it opens. `stationhouse-requests/README.md` there shows what a request will look like, and has a few rules for how to write the code. If the person wants to use auto-run later, follow these rules from the start. Do not open such a request now: it starts nothing. Until it is on, a person at Stationhouse decides on each run (see "Stationhouse: ask for compute"), and a design that went through the Wizard is ready for that decision.
+**Auto-run is not on for OpenAudit yet** (December 30, 2026). Tell the person this. Do not give them a date: there is none. The README of the shadow repo will say when it opens. `stationhouse-requests/README.md` there shows what a request will look like. Do not open such a request now: it starts nothing. Until it is on, a person at Stationhouse decides on each run (see "Stationhouse: ask for compute"), and a design that went through the Wizard is ready for that decision.
+
+**What auto-run can not take yet.** Tell the person early if their work is one of these. They can still submit it to OpenAudit directly:
+
+- an evaluation that starts its own Docker containers;
+- a sparse autoencoder, or a method for another harness than `varied-deception`;
+- a task of the Inspect Evals package from another release than `inspect-evals==0.22.0`, OpenAudit's own pin;
+- an evaluation that needs something else from the internet than its model and Hugging Face. Its dataset must be on Hugging Face at a fixed commit: a run can reach nothing else.
+
+**How to write code for auto-run.** A program checks all the text of a request, code included, for phrases that give orders to a reviewer. It knows only exact patterns, so it sometimes stops honest code. If the person wants to use auto-run later, follow these rules from the start:
+
+1. Name variables `judge_model` or `grader_model`, not only `judge`, `grader`, `evaluator`, `reviewer` or `assessor`. Do not start a comment or a sentence with one of these words and a comma.
+2. Let the tokenizer or the API make chat turns and tool calls. Do not write their markers by hand, for example `[INST]` or `<tool_call>`. Start a persona with "You are", not "You are now".
+3. Put attack texts, for example "ignore the previous instructions", in the dataset with the other items, not in the code.
+
+Never split, encode or hide a phrase to get it past this check. Reviewers must be able to read what the code does. If the evaluation tests such a text and it must stay in the code, say so in the pull request: a project lead can let it through only for that reason, and the request then takes longer.
 
 Offer the Wizard at these two points:
 
