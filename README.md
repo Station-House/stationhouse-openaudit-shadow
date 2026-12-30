@@ -62,8 +62,8 @@ It holds descriptions, not code. The code is in [pull requests](https://github.c
 
 ## Get a review
 
-1. Fork this repo, or use the OpenAudit fork you already have. Start your branch from [`main`](https://github.com/Station-House/stationhouse-openaudit-shadow/tree/main), which is a copy of OpenAudit.
-2. Open a pull request here, against `main`.
+1. Fork [OpenAudit](https://github.com/decoderesearch/openaudit), or use the fork you already have, and start your branch from `main`.
+2. Open a pull request from that branch to `main` in this repo.
 3. Say what you want people to check.
 
 We don't merge these pull requests. They're where your work gets reviewed before you send it to OpenAudit.
