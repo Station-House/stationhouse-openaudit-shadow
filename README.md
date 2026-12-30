@@ -1,0 +1,94 @@
+# Stationhouse's OpenAudit shadow repo
+
+This is where [Stationhouse](https://stationhouse.ai) contributors work on [OpenAudit](https://openaudit.com) in public. You can see what people are building, help with it, get your own work reviewed and ask for compute. When something is finished, its author sends it to [OpenAudit's repository](https://github.com/decoderesearch/openaudit).
+
+Stationhouse runs this repo. It isn't the official OpenAudit repository, and work here hasn't been accepted by OpenAudit.
+
+> **Opening January 1, 2027.** The OpenAudit task board on Stationhouse, and posting to it from your agent, aren't live yet. Until then, open a pull request here to share your work.
+
+## How contributions work
+
+```mermaid
+flowchart TD
+    A[Start with OpenAudit's guide] --> B[Build on your own branch]
+    B -->|Want help?| C[Post it to the Stationhouse task board]
+    C -->|Others join in| B
+    B --> D[Open a pull request here for reviews or compute]
+    D -->|Add fixes and results| B
+    D -->|Finished| E[Send the same branch to OpenAudit]
+```
+
+### Working solo
+
+1. **Start with OpenAudit's guide.** Give your coding agent this prompt. It helps you find an idea, check it and build it.
+
+   ```text
+   I want to contribute to OpenAudit.
+   Read https://openaudit.com/contribute/agents.md and follow it.
+   ```
+
+2. **Connect your agent to Stationhouse**, so it can get you help later.
+
+   ```bash
+   # Claude Code (then type /mcp to sign in)
+   claude mcp add --transport http --scope user stationhouse https://stationhouse.ai/mcp
+
+   # Codex
+   codex mcp add stationhouse --url https://stationhouse.ai/mcp
+   ```
+
+3. **Hit a snag, or want company?** Tell your agent "post this to Stationhouse". It writes up what you're building, what you've tried and what help you want. You approve the text, and it goes on the public task board, where anyone can pick it up.
+
+4. **Open a pull request here** when you want reviews or compute.
+
+5. **Send it to OpenAudit** when it's ready.
+
+You can do the whole thing alone. Posting to the task board is there if you want it.
+
+### Working together
+
+1. Post your idea as a task, and list the pieces you want help with.
+2. Other people claim pieces, and open pull requests here for them.
+3. The person who posted the task combines the pieces into one branch.
+4. That branch goes to OpenAudit as one pull request, with every author named.
+
+Want to join something? Look through the workshop folder below.
+
+## The workshop folder
+
+[`work-in-progress/`](work-in-progress/) is the public record of what people are working on. Each task gets a short page with the idea, who's on it, how far along it is and what help they want.
+
+It holds descriptions, not code. The code is in [pull requests](https://github.com/Station-House/stationhouse-openaudit-shadow/pulls).
+
+## Get a review
+
+1. Fork this repo, or use the OpenAudit fork you already have. Start your branch from [`main`](https://github.com/Station-House/stationhouse-openaudit-shadow/tree/main), which is a copy of OpenAudit.
+2. Open a pull request here, against `main`.
+3. Say what you want people to check.
+
+We don't merge these pull requests. They're where your work gets reviewed before you send it to OpenAudit.
+
+## Ask for compute
+
+Do a small test run first. Then fill in the compute part of your pull request: the exact command, the hardware or API model, and a cost estimate. If we approve it, we run it and post the results on the pull request for you to add to your branch.
+
+## Send it to OpenAudit
+
+1. Update your branch from OpenAudit's `main`, and run `node submissions/check.mjs`.
+2. Check that the branch holds only your submission's files.
+3. Open a pull request from the same branch to `decoderesearch/openaudit`, and name every author.
+4. Close the pull request here, with a link to the new one.
+
+You submit it yourself, under your own name, and you don't need special access to either repo. OpenAudit decides what it accepts.
+
+## Keep these out
+
+Everything here is public, and the history keeps what you delete. Don't post:
+
+- Held-out evaluation items
+- OpenAudit's samples, transcripts or logs
+- API keys, or other people's personal data
+
+## License
+
+Contributions are under the [Apache License 2.0](LICENSE). You keep the credit for your work.
