@@ -327,11 +327,11 @@ Auto-run means that Stationhouse runs an experiment on its own hardware, and no 
 
 **Auto-run is not on for OpenAudit yet** (December 30, 2026). Tell the person this. Do not give them a date: there is none. The README of the shadow repo will say when it opens. `stationhouse-requests/README.md` there shows what a request will look like. Do not open such a request now: it starts nothing. Until it is on, a person at Stationhouse decides on each run (see "Stationhouse: ask for compute"), and a design that went through the Wizard is ready for that decision.
 
-**What auto-run can not take yet.** Tell the person early if their work is one of these. They can still submit it to OpenAudit directly:
+**What auto-run can not take yet.** It will start with small runs of model evaluations. Lie detectors for `varied-deception` come after that. Tell the person early if their work is one of these. They can still submit it to OpenAudit directly:
 
 - an evaluation that starts its own Docker containers;
 - a sparse autoencoder, or a method for another harness than `varied-deception`;
-- a task of the Inspect Evals package from another release than `inspect-evals==0.22.0`, OpenAudit's own pin;
+- a task of the Inspect Evals package that needs Docker or loads something from outside Hugging Face (for example `sycophancy`, the task in OpenAudit's own example), or from another release than `inspect-evals==0.22.0`, OpenAudit's own pin;
 - an evaluation that needs something else from the internet than its model and Hugging Face. Its dataset must be on Hugging Face at a fixed commit: a run can reach nothing else. For now it must also be public, because a run cannot open a gated dataset yet. Do not make a gated or private dataset public for this.
 
 **How to write code for auto-run.** A program checks all the text of a request, code included, for phrases that give orders to a reviewer. It knows only exact patterns, so it sometimes stops honest code. If the person wants to use auto-run later, follow these rules from the start:

@@ -1,3 +1,4 @@
+# NOT OPEN YET: it opens later than inspect-eval, and a request for it is refused until then.
 # Runs OpenAudit's Varied Deception harness on a lie detector. Your copy goes to
 # stationhouse-requests/<name>/request.yaml.
 template: varied-deception

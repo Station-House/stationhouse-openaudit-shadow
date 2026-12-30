@@ -4,11 +4,12 @@ template: inspect-eval
 submission: submissions/evals/my-eval
 # The model that is tested. ../README.md has the list.
 model: openai/gpt-6-luna
-# How many samples, 1 to 500. Start small.
+# How many samples, 1 to 500. The first runs can cost $2 at most, so not every model can do 500.
 limit: 50
 # Which samples: a whole number from 2 up. Inspect reads 1 as "no fixed order".
 seed: 42
-# Only if your eval.json has a place for a judge. Leave the line out if it has none.
+# Needed if your eval.json has a place for a second model (runner.models). If it has none, take
+# this line out.
 judge: google/gemini-3.8-flash
 # Your GitHub name.
 by: your-github-name

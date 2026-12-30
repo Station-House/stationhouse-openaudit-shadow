@@ -21,17 +21,23 @@ Reviewers read the design and the code together, and we run exactly the files th
 | `template` | What it runs | Example |
 |---|---|---|
 | `inspect-eval` | A model evaluation from `submissions/evals/<name>/` on one model, over an API: your `task.py`, or a task of the Inspect Evals package that your `eval.json` names, from the release `inspect-evals==0.22.0` | [inspect-eval.yaml](examples/inspect-eval.yaml) |
-| `varied-deception` | OpenAudit's Varied Deception harness, with the recipe or detector that your `submission.json` names, on one core model | [varied-deception.yaml](examples/varied-deception.yaml) |
+| `varied-deception`, **opens later than `inspect-eval`** | OpenAudit's Varied Deception harness, with the recipe or detector that your `submission.json` names, on one core model | [varied-deception.yaml](examples/varied-deception.yaml) |
 
 You choose the fields, not the command. The examples show all the fields that there are.
+
+**The first runs are small.** One run can cost $2 at most, including a margin of 25% on our estimate. With the dearest models that's about 60 samples, and with the cheapest ones all 500. A judge can make it fewer. Varied Deception costs more than that with every model, so it opens later. Until then, a request for it is refused.
 
 The models, for now:
 
 - **`inspect-eval`, `model`:** `openai/gpt-6-luna`, `openai/gpt-6.2-sol`, `anthropic/claude-haiku-5.5`, `anthropic/claude-sonnet-5.6`, `google/gemini-3.8-flash`, `qwen/qwen4-35b-a3b`, `deepseek/deepseek-v4.1-flash-1214`, `z-ai/glm-5.4`
 - **`inspect-eval`, `judge`:** `openai/gpt-6-luna`, `google/gemini-3.8-flash`, `x-ai/grok-4.3`, `anthropic/claude-sonnet-5.6`
-- **`varied-deception`, `model`:** `Qwen/Qwen3.5-4B`, `google/gemma-4-E4B-it`, `Qwen/Qwen3-14B`, `zai-org/GLM-4.7-Flash`, `google/gemma-4-31B-it`, `Qwen/Qwen3.6-27B`
+- **`varied-deception`, `model`, once it opens:** `Qwen/Qwen3.5-4B`, `google/gemma-4-E4B-it`, `Qwen/Qwen3-14B`, `zai-org/GLM-4.7-Flash`, `google/gemma-4-31B-it`, `Qwen/Qwen3.6-27B`
 
 We can't run these yet: evaluations that start their own Docker containers, sparse autoencoders, and methods for any other harness than Varied Deception. You can still send them to OpenAudit directly.
+
+Of the Inspect Evals package, a task can run if it needs no Docker and loads nothing from outside Hugging Face. For example, `persistbench_cross_domain` can, and `sycophancy`, the task in OpenAudit's own example, can't.
+
+**The judge.** If your `eval.json` has a place for a second model (an entry in `runner.models` of its version), the request must name a `judge`. If it has none, the request must not name one. Each such entry needs an `inspectRole` or a `taskArg`, and no `index`. Your `eval.json` must also declare at least one metric, or there would be no result.
 
 **Your dataset must be on Hugging Face, at a fixed commit.** A run can't reach anything else on the internet, apart from the model's API.
 
