@@ -29,7 +29,7 @@ The models, for now:
 
 - **`inspect-eval`, `model`:** `openai/gpt-6-luna`, `openai/gpt-6.2-sol`, `anthropic/claude-haiku-5.5`, `anthropic/claude-sonnet-5.6`, `google/gemini-3.8-flash`, `qwen/qwen4-35b-a3b`, `deepseek/deepseek-v4.1-flash-1214`, `z-ai/glm-5.4`
 - **`inspect-eval`, `judge`:** `openai/gpt-6-luna`, `google/gemini-3.8-flash`, `x-ai/grok-4.3`, `anthropic/claude-sonnet-5.6`
-- **`varied-deception`, `model`:** `Qwen/Qwen3.5-4B`, `google/gemma-4-E4B-it`, `google/gemma-2-9b-it`, `Qwen/Qwen3-14B`, `zai-org/GLM-4.7-Flash`, `google/gemma-4-31B-it`, `Qwen/Qwen3.6-27B`
+- **`varied-deception`, `model`:** `Qwen/Qwen3.5-4B`, `google/gemma-4-E4B-it`, `Qwen/Qwen3-14B`, `zai-org/GLM-4.7-Flash`, `google/gemma-4-31B-it`, `Qwen/Qwen3.6-27B`
 
 We can't run these yet: evaluations that start their own Docker containers, sparse autoencoders, and methods for any other harness than Varied Deception. You can still send them to OpenAudit directly.
 
