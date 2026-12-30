@@ -50,7 +50,7 @@ Before your first question, check these three things, and tell the person the re
 
 - Your model. Say which model you are, if you know it. If you are a small, fast model (for example, a model with Haiku, Flash-Lite, Luna, mini or nano in its name), tell the person that research, builds and tests need strong reasoning, and that a larger model gives better results. Do not stop: the person decides. A small model is good enough for a suggestion, an incident, a commitment or feedback.
 - Your tools. If you cannot run code, or read and write files on the person's machine (for example, in a chat app), tell the person that you can help with ideas, research and the Submit form, but not with builds and runs. For those, suggest a coding agent, for example Claude Code, Codex CLI, Gemini CLI or Cursor.
-- Stationhouse: your connection. Look in your tools for the Stationhouse MCP server (for example, `project.list` and `task.claim`). If it is not there, tell the person that connecting it lets you find open tasks and ask for help for them later, and that it is free and optional. Give them the command for their agent. They run it and sign in themselves:
+- Stationhouse: your connection. Look in your tools for the Stationhouse MCP server (for example, `project.list` and `task.claim`). If it is not there, tell the person that connecting it lets you find open tasks, and post one for them if it has a tool for that, and that it is free and optional. Give them the command for their agent. They run it and sign in themselves:
   - Claude Code: `claude mcp add --transport http --scope user stationhouse https://stationhouse.ai/mcp`, then `/mcp`
   - Codex: `codex mcp add stationhouse --url https://stationhouse.ai/mcp`
   - Another agent: add `https://stationhouse.ai/mcp` as an MCP server.
@@ -271,6 +271,20 @@ An honest review of the work, so that the person sees its real value. Do it when
 
 Be honest. Do not change a rating because the person likes the work: change it only when the work changes. If you can start a sub-agent with a new context, give it the summary, the results, the README and the research log, but not the person's opinions, and let it do the review: it is less biased. Save each Reality check in the project file.
 
+## Stationhouse: before every push
+
+A fork is public, and GitHub keeps what you delete. Do this before each push, also the first one for help, compute or a review:
+
+1. See what the push would make public:
+
+       git fetch https://github.com/decoderesearch/openaudit main
+       git status --short
+       git diff --stat FETCH_HEAD...HEAD
+       git log -p FETCH_HEAD..HEAD
+
+   Only the submission's files should be there, with no held-out items, private data, OpenAudit samples or keys. If a private file was ever committed, make a clean branch without it. Do not only delete it: it stays in the history.
+2. Before the first push, show the person all the files. Get their yes for each thing about them that becomes public: the contact email, the git commit email, the credits and the research log.
+
 ## Stationhouse: solo or together
 
 Ask this once, when the person chooses to start the build (after checkpoint 1). Then, for an experiment, ask if they want Stationhouse to run it (see "Stationhouse: the Experimentation Wizard and auto-run"):
@@ -278,11 +292,11 @@ Ask this once, when the person chooses to start the build (after checkpoint 1). 
 - Solo (default): they build it alone. They can still ask for help, compute and a review.
 - Together: they post the idea as a task, and other people take pieces of it.
 
-Recommend "Together" only if the work splits well (for example, several core models, or many items to check) or if it is too big for the person's time.
+One variant on one core model is Solo. Recommend "Together" only if the work splits well (for example, several core models, or many items to check) or if it is too big for the person's time.
 
 For "Together", write the task as "Stationhouse: ask for help" says, with the list of pieces. Each piece says what to deliver and how to check it. Then:
 
-- The person who posted the task owns it. They combine the pieces into one branch.
+- The person who posted the task owns it. They combine the pieces into one branch. To add a helper's pull request, after the person reads it: `git fetch https://github.com/Station-House/stationhouse-openaudit-shadow pull/<N>/head`, then `git merge FETCH_HEAD`.
 - Each helper opens a pull request with their piece to the shadow repo, and names the task.
 - Ask each helper how they want to be credited, and put them in `authors`. The final submission is one pull request.
 
@@ -298,10 +312,10 @@ Use this at any time when the person says "post this to Stationhouse", or when t
    - Links: the branch or the pull request, and the sources.
    Leave out the person's level, budget and field.
 2. Show the exact text, and tell the person that it is public. Change it until they say yes.
-3. Post it to the OpenAudit project on Stationhouse, with the first of these that works:
+3. First check that the OpenAudit project is on Stationhouse (`project.list`, or https://stationhouse.ai). If it is not, go to the last choice below, and do not ask the person to install anything. If it is, post the task there, with the first of these that works:
    - The Stationhouse MCP server, if it has a tool that creates or proposes a task. Look at your list of tools. Do not guess a tool name.
-   - The Stationhouse CLI, if the person has it or wants to install it (`uv tool install git+https://github.com/Station-House/stationhouse-cli`, then `stationhouse login`, which they do themselves, and `stationhouse join openaudit`): `stationhouse propose "<title>" --project openaudit --body-file openaudit-task.md`. Add `--take` if the person continues to own the work.
-   - If neither works, or if the OpenAudit project is not there yet: open a pull request to the shadow repo (see "Stationhouse: review in the shadow repo"), and put the text at the top.
+   - The Stationhouse CLI, if the person has it or wants to install it (`uv tool install git+https://github.com/Station-House/stationhouse-cli`, then `stationhouse login`, which they do themselves, and `stationhouse join openaudit`): `stationhouse propose "<title>" --project openaudit --body-file ../openaudit-task.md` (keep this file outside the clone). Add `--take` if the person continues to own the work.
+   - If neither works, or if the OpenAudit project is not there yet: open a pull request to the shadow repo (see "Stationhouse: review in the shadow repo"), and put the text at the top. GitHub needs at least one commit: if there is no code yet, commit the submission's `README.md` with the idea.
 4. Give the person the link, and say what the tool answered: for example, that the task is open, or that it waits for approval. Do not say that it is posted if the call failed.
 5. Save the link in the project file, and continue with work that does not depend on the answer. At the start of each session, look for replies and tell the person.
 
@@ -337,7 +351,7 @@ If the design changes after this, tell the person that it needs a new review.
 
 At checkpoint 2, if a run costs more than the person's budget or needs a GPU that they do not have, give 3 choices: a smaller run, their own money, or a request to Stationhouse. For an experiment, offer the Experimentation Wizard first (see above). Before a request, do everything that is free: the tests, the checks, and a small smoke run if they can.
 
-1. Commit the exact code to run, and push the branch to the person's fork (ask first: a fork is public).
+1. Commit the exact code to run, do the checks in "Stationhouse: before every push", and push the branch to the person's fork (ask first).
 2. Open a pull request to the shadow repo, or use the one that is open. In the "Compute request" part of its description, give: the commit, the exact command, the GPU or the API models, the estimated cost and how you calculated it, the most that it may spend, the result of the smoke run, and what the result decides. Put the request in the description, not in a file on the branch.
 3. Never put a key in the code, the command or the request. Read keys from environment variables, and name the variables that the run needs.
 4. If the run needs a private dataset, do not make it public for this. Say in the request that the data is private, and ask how to give access.
@@ -445,9 +459,9 @@ https://openaudit.com/submit?type=evaluation&tests=methods&name=<name>&link=<url
 
 ## Stationhouse: review in the shadow repo
 
-Offer this when the results are ready, before checkpoint 5. It is optional, but recommend it: other people often find problems that the person and you cannot see.
+Offer this when the results are ready, before checkpoint 5. Do a Reality check of the results first. Checkpoint 5 still comes before the submission to OpenAudit. It is optional, but recommend it: other people often find problems that the person and you cannot see.
 
-1. Ask the person if the branch can be public now. It must hold no held-out items, private data, OpenAudit samples, keys or personal data.
+1. Ask the person if the branch can be public now. Do the checks in "Stationhouse: before every push".
 2. Push the branch to the person's fork, and open a pull request to the `main` branch of the shadow repo. Do not mark it as a draft. Use the headings of the template in `.github/pull_request_template.md` on the `workshop` branch. Always name the repository, so that the work does not go to OpenAudit too early:
 
        gh pr create --repo Station-House/stationhouse-openaudit-shadow --base main --head "<user>:<branch>" --title "<title>" --body-file <file outside the repo>
@@ -467,9 +481,8 @@ After checkpoint 5, and only when the person says yes:
        git fetch https://github.com/decoderesearch/openaudit main
        git merge FETCH_HEAD
        node submissions/check.mjs
-       git diff --stat FETCH_HEAD...HEAD
 
-   The last command must list only the files of the submission. If it lists others, remove them first.
+   For a harness, run `node submissions/check-harness.mjs submissions/harnesses/<harness>` in place of `check.mjs`. Then do the checks in "Stationhouse: before every push" again.
 3. Check that all the people who did the work are in `authors`, and that each of them agreed.
 4. Push the branch, and open the pull request to OpenAudit from it:
 
