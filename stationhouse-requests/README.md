@@ -10,6 +10,7 @@ A second, small pull request, to the branch `workshop` of this repo. It holds on
 
 ```text
 stationhouse-requests/my-eval/request.yaml     what to run
+stationhouse-requests/my-eval/DESIGN.md        your design, as the Experimentation Wizard finalized it
 submissions/evals/my-eval/...                  a copy of your submission's folder
 ```
 
@@ -19,10 +20,16 @@ Reviewers read the design and the code together, and we run exactly the files th
 
 | `template` | What it runs | Example |
 |---|---|---|
-| `inspect-eval` | A model evaluation from `submissions/evals/<slug>/` on one model, over an API: your `task.py`, or a task of the Inspect Evals package that your `eval.json` names, from the release `inspect-evals==0.22.0` | [inspect-eval.yaml](examples/inspect-eval.yaml) |
-| `varied-deception` | OpenAudit's Varied Deception harness, with your recipe or detector on one core model | [varied-deception.yaml](examples/varied-deception.yaml) |
+| `inspect-eval` | A model evaluation from `submissions/evals/<name>/` on one model, over an API: your `task.py`, or a task of the Inspect Evals package that your `eval.json` names, from the release `inspect-evals==0.22.0` | [inspect-eval.yaml](examples/inspect-eval.yaml) |
+| `varied-deception` | OpenAudit's Varied Deception harness, with the recipe or detector that your `submission.json` names, on one core model | [varied-deception.yaml](examples/varied-deception.yaml) |
 
-You choose the fields, not the command.
+You choose the fields, not the command. The examples show all the fields that there are.
+
+The models, for now:
+
+- **`inspect-eval`, `model`:** `openai/gpt-6-luna`, `openai/gpt-6.2-sol`, `anthropic/claude-haiku-5.5`, `anthropic/claude-sonnet-5.6`, `google/gemini-3.8-flash`, `qwen/qwen4-35b-a3b`, `deepseek/deepseek-v4.1-flash-1214`, `z-ai/glm-5.4`
+- **`inspect-eval`, `judge`:** `openai/gpt-6-luna`, `google/gemini-3.8-flash`, `x-ai/grok-4.3`, `anthropic/claude-sonnet-5.6`
+- **`varied-deception`, `model`:** `Qwen/Qwen3.5-4B`, `google/gemma-4-E4B-it`, `google/gemma-2-9b-it`, `Qwen/Qwen3-14B`, `zai-org/GLM-4.7-Flash`, `google/gemma-4-31B-it`, `Qwen/Qwen3.6-27B`
 
 We can't run these yet: evaluations that start their own Docker containers, sparse autoencoders, and methods for any other harness than Varied Deception. You can still send them to OpenAudit directly.
 
@@ -32,7 +39,7 @@ For now the dataset must also be public, because a run can't open a gated one ye
 
 ## How to make one
 
-You need a task that you've claimed, your submission on a branch, and a design that has been through the Experimentation Wizard. Write the design with `###` headings, not `##`: it goes into the `## Design` part of the pull request, and a `##` would end that part.
+You need a task that you've claimed, your submission on a branch, and a design that has been through the Experimentation Wizard.
 
 In your clone of OpenAudit:
 
@@ -41,6 +48,7 @@ git fetch https://github.com/Station-House/stationhouse-openaudit-shadow worksho
 git switch --create my-eval-request FETCH_HEAD
 git checkout YOUR-BRANCH -- submissions/evals/my-eval
 mkdir -p stationhouse-requests/my-eval
+cp ../openaudit-design.md stationhouse-requests/my-eval/DESIGN.md    # your finalized design
 cp stationhouse-requests/examples/inspect-eval.yaml stationhouse-requests/my-eval/request.yaml
 # Now edit request.yaml.
 git add stationhouse-requests/my-eval submissions/evals/my-eval
@@ -54,7 +62,14 @@ Then open the pull request at this address, which has the right repository, bran
 https://github.com/Station-House/stationhouse-openaudit-shadow/compare/workshop...YOU:openaudit:my-eval-request?expand=1&template=run-request.md
 ```
 
-The files must be text. For a new method, leave its `method.json` out of the request.
+The limits:
+
+- One request for each pull request. It only adds files, and deletes or renames none.
+- Names of small letters, digits and `-`, up to 64 characters, for the request's folder and the submission's.
+- At most 40 files in the submission, and 160 KB of text for everything together. Leave out what the run doesn't need, such as the results of earlier runs.
+- Only `.py`, `.json`, `.md`, `.yaml`, `.yml` and `.txt` files, as UTF-8. Data and weights go on Hugging Face.
+- No file called `DESIGN.md` or `EXPERIMENT.md` in the submission.
+- For a new method, leave its `method.json` out. Its `submission.json` has `"harness": "varied-deception"`.
 
 ## What you get back
 

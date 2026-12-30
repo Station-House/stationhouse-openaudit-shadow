@@ -1,13 +1,10 @@
 # Runs OpenAudit's Varied Deception harness on a lie detector. Your copy goes to
-# stationhouse-requests/<slug>/request.yaml.
+# stationhouse-requests/<name>/request.yaml.
 template: varied-deception
-# The folder of your submission. The request holds a copy of it.
+# The folder of your submission. The request holds a copy of it. Its submission.json names the
+# recipe or detector file that runs.
 submission: submissions/probes/my-probe
-# One of the harness's core models. The list comes when automatic runs open.
+# The model that is tested. ../README.md has the list.
 model: Qwen/Qwen3.5-4B
-# "recipe" if the file has fit_detector, "detector" if it has load_detector.
-kind: recipe
-# The file, in your submission's folder.
-file: code/recipe.py
 # Your GitHub name.
 by: your-github-name

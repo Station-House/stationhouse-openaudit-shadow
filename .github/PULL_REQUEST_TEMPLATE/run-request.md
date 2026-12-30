@@ -3,13 +3,11 @@ Task: task #
 Pull request with the submission:
 Design-Session: ds_
 
-## Design
-
-Replace this line with your final design, exactly as you finalized it. Its headings have three #, never two.
+The design is in `stationhouse-requests/<name>/DESIGN.md`.
 
 ## Before posting
 
-- [ ] It adds one `stationhouse-requests/<slug>/request.yaml` and a copy of the one folder that it names, and nothing else
-- [ ] The design above is the text that the Experimentation Wizard finalized
+- [ ] It adds one `request.yaml`, its `DESIGN.md` and a copy of the one submission folder that the request names, and nothing else
+- [ ] `DESIGN.md` is the text that the Experimentation Wizard finalized
 - [ ] I've claimed the task
 - [ ] No held-out items, samples, transcripts, logs, keys or personal data
