@@ -27,12 +27,10 @@ A new commit goes to review two hours after the last one at the earliest, and th
 
 You choose the fields, not the command. The examples show all the fields that there are.
 
-**The first runs are small.** One run can cost $2 at most, including a margin of 25% on our estimate. With the dearest models that's about 60 samples, and with the cheapest ones all 500. A judge can make it fewer. Varied Deception costs more than that with every model, so it opens later. Until then, a request for it is refused.
+**The first runs are small.** Which models can be tested, which can be judges, and how many samples a run can have will be on this page before automatic runs open.
 
-The models, for now:
+Varied Deception opens later than `inspect-eval`. Until then, a request for it is refused.
 
-- **`inspect-eval`, `model`:** `openai/gpt-6-luna`, `openai/gpt-6.2-sol`, `anthropic/claude-haiku-5.5`, `anthropic/claude-sonnet-5.6`, `google/gemini-3.8-flash`, `qwen/qwen4-35b-a3b`, `deepseek/deepseek-v4.1-flash-1214`, `z-ai/glm-5.4`
-- **`inspect-eval`, `judge`:** `openai/gpt-6-luna`, `google/gemini-3.8-flash`, `x-ai/grok-4.3`, `anthropic/claude-sonnet-5.6`
 - **`varied-deception`, `model`, once it opens:** `Qwen/Qwen3.5-4B`, `google/gemma-4-E4B-it`, `Qwen/Qwen3-14B`, `zai-org/GLM-4.7-Flash`, `google/gemma-4-31B-it`, `Qwen/Qwen3.6-27B`
 
 We can't run these yet: evaluations that start their own Docker containers, sparse autoencoders, and methods for any other harness than Varied Deception. You can still send them to OpenAudit directly.
