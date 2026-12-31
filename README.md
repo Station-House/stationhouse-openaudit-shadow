@@ -93,10 +93,11 @@ Take your design through the **Experimentation Wizard** first. It asks you quest
 
 **Automatic runs open later.** Then a request whose design has been through the wizard is reviewed together with its code, and if it passes, it runs on our hardware without a person starting it. We'll say here when they open. [`stationhouse-requests/`](stationhouse-requests/) shows what a request will look like. One that you open now starts nothing.
 
-Automatic runs will start with model evaluations made with Inspect, in small runs. Lie detectors for OpenAudit's Varied Deception harness come after that. These can't run yet:
+Automatic runs will take model evaluations made with Inspect, and lie detectors for OpenAudit's Varied Deception harness, on two small models at first. These can't run yet:
 
 - Evaluations that start their own Docker containers
 - Sparse autoencoders, and methods for any other harness than Varied Deception
+- Lie detectors that call a model over an API
 - Tasks of the Inspect Evals package that need Docker or load something from outside Hugging Face, or that are from another release than `inspect-evals==0.22.0`, the one that OpenAudit uses
 
 You can still send all of these to OpenAudit directly.

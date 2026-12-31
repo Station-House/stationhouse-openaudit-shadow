@@ -327,12 +327,20 @@ Auto-run means that Stationhouse runs an experiment on its own hardware, and no 
 
 **Auto-run is not on for OpenAudit yet** (December 30, 2026). Tell the person this. Do not give them a date: there is none. The README of the shadow repo will say when it opens. `stationhouse-requests/README.md` there shows what a request will look like. Do not open such a request now: it starts nothing. Until it is on, a person at Stationhouse decides on each run (see "Stationhouse: ask for compute"), and a design that went through the Wizard is ready for that decision.
 
-**What auto-run can not take yet.** It will start with small runs of model evaluations. Lie detectors for `varied-deception` come after that. Tell the person early if their work is one of these. They can still submit it to OpenAudit directly:
+**What auto-run can not take yet.** It will take model evaluations, and lie detectors for `varied-deception` on two small models. Tell the person early if their work is one of these. They can still submit it to OpenAudit directly:
 
 - an evaluation that starts its own Docker containers;
 - a sparse autoencoder, or a method for another harness than `varied-deception`;
+- a lie detector that calls a model over an API, such as OpenAudit's examples `cot_judge.py` and `example-fresh-chat-majority`;
 - a task of the Inspect Evals package that needs Docker or loads something from outside Hugging Face (for example `sycophancy`, the task in OpenAudit's own example), or from another release than `inspect-evals==0.22.0`, OpenAudit's own pin;
 - an evaluation that needs something else from the internet than its model and Hugging Face. Its dataset must be on Hugging Face at a fixed commit: a run can reach nothing else. For now it must also be public, because a run cannot open a gated dataset yet. Do not make a gated or private dataset public for this.
+
+**What a task can do in an auto-run.** Tell the person early if the evaluation needs more than this. `stationhouse-requests/README.md` has the full list:
+
+- It calls only the request's model and judge, through Inspect. Text only: no images, files or sound, no streaming, and no tools that a provider runs, such as web search. Function tools work.
+- A call has at most 90,000 bytes of text in and 32,000 tokens out, reasoning included (8,192 if the task sets no `max_tokens`). 10 calls run at once, with 10,000 at most in one run. Each sample gets one try, so the score of a task that makes several by default is not comparable with a published one (`persistbench_cross_domain` makes three and counts the worst: here it comes out milder).
+- It has no GPU, and only the packages of OpenAudit's runner.
+- The price and the time are for one call to the model and one to the judge for each sample: about 2,000 tokens in and 2,000 out for the model, and 3,000 in and 500 out for the judge. If the time or the money is used up, there is no result. If the samples need more, set `per_sample` in the request (1 to 10), or ask for shorter replies. Fewer samples or a cheaper model do not help. Set `max_tokens` in the task, and do the smoke run with `--max-connections 10 --epochs 1`, as Stationhouse runs it.
 
 **How to write code for auto-run.** A program checks all the text of a request, code included, for phrases that give orders to a reviewer. It knows only exact patterns, so it sometimes stops honest code. If the person wants to use auto-run later, follow these rules from the start:
 
