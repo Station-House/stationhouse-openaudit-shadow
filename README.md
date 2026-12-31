@@ -54,7 +54,13 @@ You can do the whole thing alone. Posting to the task board is there if you want
 3. The person who posted the task combines the pieces into one branch.
 4. That branch goes to OpenAudit as one pull request, with every author named.
 
-Want to join something? Look through the workshop folder below.
+Want to join something? Look at the [task board](https://stationhouse.ai/openaudit/tasks) or the workshop folder below, or give your coding agent this prompt:
+
+```text
+I want to join OpenAudit research that other people are working on, with Stationhouse.
+Read https://raw.githubusercontent.com/Station-House/stationhouse-openaudit-shadow/workshop/agents.md for the rules and the setup.
+Then find the open tasks of the project "openaudit" on Stationhouse, show me the ones that fit me, and help me join one.
+```
 
 ## The workshop folder
 
