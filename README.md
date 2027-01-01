@@ -4,8 +4,6 @@ This is where [Stationhouse](https://stationhouse.ai) contributors work on [Open
 
 Stationhouse runs this repo. It isn't the official OpenAudit repository, and work here hasn't been accepted by OpenAudit.
 
-> **Opening January 1, 2027.** The OpenAudit task board on Stationhouse, and posting to it from your agent, aren't live yet. Until then, open a pull request here to share your work.
-
 ## How contributions work
 
 ```mermaid
