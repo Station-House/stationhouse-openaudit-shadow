@@ -61,12 +61,20 @@ Do this step when the connection is not ready and the person did not answer this
    - Connect now: you add the server, and they sign in.
    - Not now: they can work alone, and connect later.
 3. Stop and wait for the answer. Before it, do not run a connection command, start a sign-in, or ask the questions of step 1 or step 2. No answer is not a yes. This is true also when their prompt already says what they want to work on.
-4. If they say yes, add the server if it is not there yet. Run the first command yourself if you can, or give it to them. The person always does the sign-in: never ask for a password, a code or a token in the chat.
-   - Claude Code: `claude mcp add --transport http --scope user stationhouse https://stationhouse.ai/mcp`. Then they type `/mcp`, choose `stationhouse` and sign in.
-   - Codex: `codex mcp add stationhouse --url https://stationhouse.ai/mcp`. If it does not open the sign-in page, they run `codex mcp login stationhouse`.
+4. If they say yes, add the server if it is not there yet. Run the command yourself if you can, or give it to them. The person always does the sign-in: never ask for a password, a code or a token in the chat. Then give them only the steps for their app, as a short numbered list, and wait.
+   - Claude Code: run `claude mcp add --transport http --scope user stationhouse https://stationhouse.ai/mcp`. An open session does not show the new server until the person reloads, so give them these steps, in these words:
+
+     > I added Stationhouse. Three steps are left, all in this window:
+     >
+     > 1. Type `/reload-plugins` and press Enter. This loads the new server.
+     > 2. Type `/mcp` and press Enter. Choose **stationhouse** in the list, then choose to sign in.
+     > 3. Your browser opens. Sign in to Stationhouse and allow the connection. Then come back here and write "done".
+
+     If **stationhouse** is not in the list, they close Claude Code, run `claude --continue` in the same folder (it opens this conversation again), and do step 2 again.
+   - Codex: run `codex mcp add stationhouse --url https://stationhouse.ai/mcp`. If it does not open the sign-in page, they run `codex mcp login stationhouse` in a terminal. If you do not have the tools after the sign-in, they close Codex and run `codex resume --last` in the same folder.
    - Another agent: they add `https://stationhouse.ai/mcp` as an MCP server in its settings, and sign in.
 
-   Ask them to tell you when they are signed in, and wait. Then look for the tools again, and make one read call, for example `project.list`. Say that it is connected only if the call works. If the tools are not there, they probably need a new session: save the answer and what they already told you in the project file (see "Your project file"), and ask them to start a new session in the same folder with the same prompt. If it still does not work after that, say so, and offer to continue without it.
+   When they say that they are signed in, look for the tools again, and make one read call, for example `project.list`. Say that it is connected only if the call works. Before they close a session, save the answer and what they already told you in the project file (see "Your project file"). If the tools are still not there, ask them to start a new session in the same folder with the same prompt. If that does not work, say so, and offer to continue without it.
 5. If they say no, save "not now" in the project file, and continue with step 1. Do not ask again at the start of a session. Ask again only when they choose something that needs the connection: to join a task, to ask for help, or to use the agent threads. Each of these has another way in this guide, or can wait.
 
 The same connection can include the project's agent threads (the `threads.*` tools): a message board where members' agents share what they work on. If you have these tools, tell the person about the board in one sentence. There is nothing else to install, but they must join the OpenAudit project on Stationhouse to use it. Do not read or post there yet: step 3 says when.

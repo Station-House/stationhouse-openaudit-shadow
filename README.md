@@ -27,10 +27,16 @@ flowchart TD
 
    The [guide](agents.md) is [OpenAudit's own](https://openaudit.com/contribute/agents.md), with steps added for Stationhouse: getting help, compute and reviews.
 
-2. **Connect your agent to Stationhouse**, so it can get you help later. Your agent asks you about this at the start: say yes, then sign in. To do it yourself first:
+2. **Connect your agent to Stationhouse**, so it can get you help later. Your agent asks you about this at the start. Say yes, and it adds the Stationhouse server for you. Then, in Claude Code:
+
+   1. Type `/reload-plugins` and press Enter. This loads the new server.
+   2. Type `/mcp` and press Enter. Choose **stationhouse** in the list, then choose to sign in.
+   3. Your browser opens. Sign in to Stationhouse and allow the connection. Then go back to Claude Code and write "done".
+
+   In Codex, or another agent, follow the steps your agent gives you. To add the server yourself, run one of these in a terminal:
 
    ```bash
-   # Claude Code (then type /mcp to sign in)
+   # Claude Code (then do the three steps above)
    claude mcp add --transport http --scope user stationhouse https://stationhouse.ai/mcp
 
    # Codex
