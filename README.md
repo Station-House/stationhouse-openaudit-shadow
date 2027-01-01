@@ -29,7 +29,7 @@ flowchart TD
 
    The [guide](agents.md) is [OpenAudit's own](https://openaudit.com/contribute/agents.md), with steps added for Stationhouse: getting help, compute and reviews.
 
-2. **Connect your agent to Stationhouse**, so it can get you help later.
+2. **Connect your agent to Stationhouse**, so it can get you help later. Your agent asks you about this at the start: say yes, then sign in. To do it yourself first:
 
    ```bash
    # Claude Code (then type /mcp to sign in)
