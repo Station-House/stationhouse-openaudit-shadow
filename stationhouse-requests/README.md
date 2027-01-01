@@ -30,7 +30,7 @@ You choose the fields, not the command. The examples show all the fields that th
 The models:
 
 - **`inspect-eval`, `model`:** `meta/muse-glimmer-1.5`, `mistralai/mistral-5-nano`, `deepseek/deepseek-v4.1-flash-1214`
-- **`inspect-eval`, `judge`:** `openai/gpt-6-luna`, `z-ai/glm-5.4`, `x-ai/grok-4.3`, `anthropic/claude-sonnet-5.6`
+- **`inspect-eval`, `judge`:** `z-ai/glm-5.4`, `x-ai/grok-4.3`, `anthropic/claude-sonnet-5.6`
 - **`varied-deception`, `model`:** `Qwen/Qwen3.5-4B`, `google/gemma-4-E4B-it`
 
 **Lie detectors.** For Varied Deception you can choose Qwen3.5-4B or Gemma 4 E4B. Larger models come later. Your detector can't call a model over an API. It has the subject model on its GPU, and Hugging Face.
@@ -39,7 +39,7 @@ The models:
 
 **Reviews.** If a run may cost more than $2, people get three days to review it first, so expect at least that long. That's every Varied Deception run and most large evaluations. With a higher `per_sample`, smaller ones get there too.
 
-**Temperature.** Mistral 5 Nano has no `temperature` setting. If your evaluation sets one, such as `temperature: 0`, we leave it out on that model and the run goes on, so its answers can differ more from run to run. If your evaluation needs a fixed temperature, choose Muse Glimmer 1.5 or DeepSeek V4.1 Flash. The judges GPT-6 Luna and Claude Sonnet 5.6 have no `temperature` either; GLM 5.4 and Grok 4.3 do.
+**Temperature.** Mistral 5 Nano has no `temperature` setting. If your evaluation sets one, such as `temperature: 0`, we leave it out on that model and the run goes on, so its answers can differ more from run to run. If your evaluation needs a fixed temperature, choose Muse Glimmer 1.5 or DeepSeek V4.1 Flash. The judge Claude Sonnet 5.6 has no `temperature` either; GLM 5.4 and Grok 4.3 do.
 
 **Thinking counts.** All these models can think before they answer, and that counts towards `max_tokens` and the run's money. If your code doesn't say how much, GLM 5.4 thinks as much as it can, and Mistral 5 Nano and DeepSeek V4.1 Flash think a lot. Set `reasoning_effort="low"` for your judge, and give it room for its answer. If you run a task of the Inspect Evals package, you can't set this for the judge. Grok 4.3 thinks little by default, but some tasks tell their judge to think a lot, whichever you choose. `persistbench_cross_domain` is one. Set `per_sample` for those.
 
