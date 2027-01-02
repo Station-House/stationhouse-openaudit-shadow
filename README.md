@@ -11,7 +11,9 @@ flowchart TD
     A[Start with the guide] --> B[Build on your own branch]
     B -->|Want help?| C[Post it to the Stationhouse task board]
     C -->|Others join in| B
-    B --> D[Open a pull request here for reviews or compute]
+    B -->|Not finished yet?| W[Put it in work-in-progress, on workshop]
+    W -->|Others add to it| B
+    B -->|Ready for a review, or needs compute| D[Open a pull request to main here]
     D -->|Add fixes and results| B
     D -->|Finished| E[Send the same branch to OpenAudit]
 ```
@@ -45,9 +47,11 @@ flowchart TD
 
 3. **Hit a snag, or want company?** Tell your agent "post this to Stationhouse". It writes up what you're building, what you've tried and what help you want. You approve the text, and it goes on the public task board, where anyone can pick it up. Your work so far goes in the [workshop folder](#the-workshop-folder), so people can see it.
 
-4. **Open a pull request here** when you want reviews or compute.
+4. **Not finished yet? Put it in [`work-in-progress/`](#the-workshop-folder)**, with a pull request to `workshop`, not to `main`. This is optional when you work alone.
 
-5. **Send it to OpenAudit** when it's ready.
+5. **Open a pull request to `main` here** when the work is finished and you want a review, or when you need compute.
+
+6. **Send it to OpenAudit** when it's ready.
 
 You can do the whole thing alone. Posting to the task board is there if you want it.
 
@@ -84,6 +88,8 @@ Work that isn't finished has a folder of its own beside those pages, for example
 If it doesn't merge, a comment says why. Nobody has checked what's in these folders: read code before you run it. Requests for compute don't go here; [they have their own way](#ask-for-compute).
 
 ## Get a review
+
+This is for finished work, with results. Work that isn't finished goes in [`work-in-progress/`](#the-workshop-folder), also when you want opinions on it.
 
 1. Fork [OpenAudit](https://github.com/decoderesearch/openaudit), or use the fork you already have, and start your branch from `main`.
 2. Open a pull request from that branch to `main` in this repo. **Check where it goes:** your fork comes from OpenAudit, so GitHub suggests OpenAudit's repository. Use this address, with your name, your fork's name and your branch in it:
