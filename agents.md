@@ -419,9 +419,9 @@ The Experimentation Wizard is a review of the experiment's design, before the fu
 
 Auto-run means that Stationhouse runs an experiment on its own hardware, and no person has to start it. The design must go through the Wizard first, and then the request is reviewed together with its code.
 
-**Auto-run is not on for OpenAudit yet** (December 30, 2026). Tell the person this. Do not give them a date: there is none. The README of the shadow repo will say when it opens. `stationhouse-requests/README.md` there shows what a request will look like. Do not open such a request now: it starts nothing. Until it is on, a person at Stationhouse decides on each run (see "Stationhouse: ask for compute"), and a design that went through the Wizard is ready for that decision.
+**Auto-run is on for OpenAudit.** `stationhouse-requests/README.md` in the shadow repo says how to ask for a run. Each experiment needs a subtask of its own: a task can have one new request every three days, so two people who use the same task hold each other up. The person joins the task, adds a subtask on its page, and you put the subtask's number in the pull request ("task #<number>"). For work that auto-run can not take, a person at Stationhouse decides (see "Stationhouse: ask for compute").
 
-**What auto-run can not take yet.** It will take model evaluations, and lie detectors for `varied-deception` on two small models. Tell the person early if their work is one of these. They can still submit it to OpenAudit directly:
+**What auto-run can not take yet.** It takes model evaluations, and lie detectors for `varied-deception` on two small models. Tell the person early if their work is one of these. They can still submit it to OpenAudit directly:
 
 - an evaluation that starts its own Docker containers;
 - a sparse autoencoder, or a method for another harness than `varied-deception`;

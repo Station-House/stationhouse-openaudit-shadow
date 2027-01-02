@@ -1,4 +1,4 @@
-<!-- For an automatic run, to the branch `workshop`. Automatic runs aren't open yet: a request opened now starts nothing. Delete this line. -->
+<!-- For an automatic run, to the branch `workshop`. Delete this line. -->
 Task: task #
 Pull request with the submission:
 Design-Session: ds_

@@ -101,9 +101,11 @@ We don't merge these pull requests. They're where your work gets reviewed before
 
 Take your design through the **Experimentation Wizard** first. It asks you questions in three rounds: the claim and controls, the data and noise, and the metric and readout. You answer them, and your agent helps you improve the design between rounds. The [guide](agents.md) walks your agent through it.
 
-**Automatic runs open later.** Then a request whose design has been through the wizard is reviewed together with its code, and if it passes, it runs on our hardware without a person starting it. We'll say here when they open. [`stationhouse-requests/`](stationhouse-requests/) shows what a request will look like. One that you open now starts nothing.
+**Automatic runs are open.** A request whose design has been through the wizard is reviewed together with its code, and if it passes, it runs on our hardware without a person starting it. [`stationhouse-requests/`](stationhouse-requests/) says how to ask for one.
 
-Automatic runs will take model evaluations made with Inspect, and lie detectors for OpenAudit's Varied Deception harness, on two small models at first. These can't run yet:
+**Give each experiment a subtask of its own.** A task can have one new request every three days, so two people who use the same task would hold each other up. Join the task, add a subtask on its page, and name the subtask's number in your pull request.
+
+Automatic runs take model evaluations made with Inspect, and lie detectors for OpenAudit's Varied Deception harness, on two small models at first. These can't run yet:
 
 - Evaluations that start their own Docker containers
 - Sparse autoencoders, and methods for any other harness than Varied Deception
@@ -112,7 +114,7 @@ Automatic runs will take model evaluations made with Inspect, and lie detectors 
 
 You can still send all of these to OpenAudit directly.
 
-For now, a person at Stationhouse decides on each run, and you ask for one as described below.
+For a run that automatic runs can't take, a person at Stationhouse decides, and you ask as described below.
 
 ## Ask for compute
 

@@ -1,8 +1,8 @@
 # Requests for automatic runs
 
-**Not open yet.** We'll say so in the [README](../README.md) when they open. A request that you open now starts nothing. Until then, [ask for compute](../README.md#ask-for-compute) in your pull request, and a person decides.
+**Open.** If your work can't run this way, [ask for compute](../README.md#ask-for-compute) in your pull request, and a person decides.
 
-This page shows how it will work, so that you can prepare. Details can still change.
+**Give each experiment a subtask of its own.** A task can have one new request every three days, so two people who use the same task would hold each other up. Join the task on Stationhouse, add a subtask on its page, and name its number in your request ("task #12").
 
 ## What a request is
 
