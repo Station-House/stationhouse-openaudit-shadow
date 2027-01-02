@@ -50,6 +50,38 @@ class MergeWork(unittest.TestCase):
         self.commit()
         self.assertEqual(merge_work.problems("workshop", "work"), [])
 
+    def test_a_conflict_waits(self):
+        self.write({f"{WORK}/items.jsonl": "mine\n"})
+        self.commit()
+        self.git("checkout", "-q", "workshop")
+        self.write({f"{WORK}/items.jsonl": "theirs\n"})
+        self.commit()
+        self.assertIn("conflicts with newer work", " ".join(merge_work.problems("workshop", "work")))
+
+    def test_a_branch_without_workshops_history_waits(self):
+        self.git("checkout", "-q", "--orphan", "unrelated")
+        self.write({f"{WORK}/new.md": "x"})
+        self.commit()
+        self.assertIn("doesn't start from it", " ".join(merge_work.problems("workshop", "unrelated")))
+
+    def test_it_checks_the_result_of_the_merge(self):
+        # Both sides made the same change to the guide: the merge doesn't change it, so it isn't this pull request's.
+        self.write({"agents.md": "A newer guide", f"{WORK}/new.md": "x"})
+        self.commit()
+        self.git("checkout", "-q", "workshop")
+        self.write({"agents.md": "A newer guide"})
+        self.commit()
+        self.assertEqual(merge_work.problems("workshop", "work"), [])
+
+    def test_a_file_that_the_merge_moves_elsewhere_waits(self):
+        # `workshop` moved the folder out of work-in-progress/, and git moves the new file along with it.
+        self.write({f"{WORK}/new.md": "x"})
+        self.commit()
+        self.git("checkout", "-q", "workshop")
+        self.git("mv", WORK, "finished")
+        self.commit()
+        self.assertNotEqual(merge_work.problems("workshop", "work"), [])
+
     def test_nothing_outside_a_folder_of_work(self):
         for name in ("agents.md", ".github/workflows/x.yml", "stationhouse-requests/a/request.yaml", "work-in-progress/README.md", "work-in-progress/task-5.md", "work-in-progress/My Eval/a.md"):
             with self.subTest(name):

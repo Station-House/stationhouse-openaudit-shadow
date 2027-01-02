@@ -47,7 +47,14 @@ jobs:
       - name: Merge it
         if: steps.check.outputs.merge == 'true'
         # Only the commit that was checked: a newer push is checked in a run of its own.
-        run: gh pr merge "$NUMBER" --squash --match-head-commit "$HEAD"
+        # And only to `workshop`: the author can change the target while this runs.
+        run: |
+          target=$(gh pr view "$NUMBER" --json baseRefName --jq .baseRefName)
+          if [ "$target" != workshop ]; then
+            echo "::error::It no longer goes to workshop, so it isn't merged."
+            exit 1
+          fi
+          gh pr merge "$NUMBER" --squash --match-head-commit "$HEAD"
       - name: Say why it waits
         if: steps.check.outputs.merge == 'false'
         run: gh pr comment "$NUMBER" --body-file "$RUNNER_TEMP/note.md" --edit-last --create-if-none

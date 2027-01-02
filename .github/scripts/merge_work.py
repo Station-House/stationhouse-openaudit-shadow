@@ -22,10 +22,24 @@ def git(*args):
     return subprocess.run(["git", *args], check=True, capture_output=True).stdout
 
 
+def merged(base, head):
+    """The tree that merging `head` into `base` gives, or None if they conflict or share no history."""
+    if subprocess.run(["git", "merge-base", base, head], capture_output=True).returncode == 1:
+        return None
+    result = subprocess.run(["git", "merge-tree", "--write-tree", "--no-messages", base, head], capture_output=True)
+    if result.returncode == 1:
+        return None
+    result.check_returncode()
+    return result.stdout.decode().strip()
+
+
 def problems(base, head):
     """Why `head` can't merge into `base` by itself, as sentences; empty if it can. No text from the pull request is in them."""
-    fork = git("merge-base", base, head).decode().strip()
-    fields = git("diff", "--raw", "--no-renames", "--no-abbrev", "-z", fork, head).decode("utf-8", "replace").split("\0")[:-1]
+    # What `base` would get, not what `head` changed since they split: with an unusual history the two can differ.
+    tree = merged(base, head)
+    if tree is None:
+        return ["It conflicts with newer work on `workshop`, or doesn't start from it. Bring your branch up to date with `workshop`, and keep other people's changes."]
+    fields = git("diff", "--raw", "--no-renames", "--no-abbrev", "-z", base, tree).decode("utf-8", "replace").split("\0")[:-1]
     changes = [(*fields[i].lstrip(":").split(), fields[i + 1]) for i in range(0, len(fields), 2)]
     if not changes:
         return ["It changes nothing."]
