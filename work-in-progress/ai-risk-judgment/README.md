@@ -115,4 +115,6 @@ From the reviews of [the first pull request](https://github.com/Station-House/st
 
 ## Help
 
+Laura Bocek leads this. To add something, open a pull request to `workshop` that changes only this folder.
+
 The collaboration task is https://stationhouse.ai/openaudit/tasks/5. Claude Code (Claude Opus 5.6) wrote the code, the tests and this text with Laura Bocek, who chose the question and the design.
