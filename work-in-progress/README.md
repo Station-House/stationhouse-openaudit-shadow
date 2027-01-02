@@ -3,7 +3,9 @@
 What Stationhouse contributors are working on for OpenAudit. Each task has its own page here.
 
 <!-- tasks:start -->
-Nothing has been posted yet.
+| Task | Status | People |
+|---|---|---|
+| [Help build a broad set of cases to test how AI models and people judge AI risk](task-5.md) | Being worked on | stationhouse |
 <!-- tasks:end -->
 
 ## Folders with work
