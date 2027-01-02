@@ -2,15 +2,17 @@
 template: inspect-eval
 # The folder of your submission. The request holds a copy of it.
 submission: submissions/evals/my-eval
-# The model that is tested. This is a placeholder: ../README.md will have the list before automatic
-# runs open.
-model: provider/model-to-test
-# How many samples. ../README.md will say how many a run can have.
+# The model that is tested. ../README.md has the list.
+model: mistralai/mistral-5-nano
+# How many samples, 1 to 500. Start small.
 limit: 50
+# Optional, 1 to 10: more money and time for each sample, if yours need more text than the price
+# counts. With 3, the run costs up to three times as much. Without this line it is 1.
+per_sample: 1
 # Which samples: a whole number from 2 up. Inspect reads 1 as "no fixed order".
 seed: 42
 # Needed if your eval.json has a place for a second model (runner.models). If it has none, take
 # this line out.
-judge: provider/judge-model  # a placeholder, too
+judge: z-ai/glm-5.4
 # Your GitHub name.
 by: your-github-name

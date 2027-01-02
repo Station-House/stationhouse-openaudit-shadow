@@ -14,6 +14,8 @@ flowchart TD
     B -->|Not finished yet?| W[Put it in work-in-progress, on workshop]
     W -->|Others add to it| B
     B -->|Ready for a review, or needs compute| D[Open a pull request to main here]
+    D -->|Wants an automatic run?| R[Ask with a second, small pull request to workshop]
+    R -->|Results| B
     D -->|Add fixes and results| B
     D -->|Finished| E[Send the same branch to OpenAudit]
 ```
@@ -49,7 +51,7 @@ flowchart TD
 
 4. **Not finished yet? Put it in [`work-in-progress/`](#the-workshop-folder)**, with a pull request to `workshop`, not to `main`. This is optional when you work alone.
 
-5. **Open a pull request to `main` here** when the work is finished and you want a review, or when you need compute.
+5. **Open a pull request to `main` here** when the work is finished and you want a review, or when you need compute. [An automatic run](#want-us-to-run-your-experiment) is asked for with a second, small one to `workshop`.
 
 6. **Send it to OpenAudit** when it's ready.
 
@@ -116,17 +118,20 @@ We don't merge these pull requests to `main`. They're where your work gets revie
 
 Take your design through the **Experimentation Wizard** first. It asks you questions in three rounds: the claim and controls, the data and noise, and the metric and readout. You answer them, and your agent helps you improve the design between rounds. The [guide](agents.md) walks your agent through it.
 
-**Automatic runs open later.** Then a request whose design has been through the wizard is reviewed together with its code, and if it passes, it runs on our hardware without a person starting it. We'll say here when they open. [`stationhouse-requests/`](stationhouse-requests/) shows what a request will look like. One that you open now starts nothing.
+**Automatic runs are open.** A request whose design has been through the wizard is reviewed together with its code, and if it passes, it runs on our hardware without a person starting it. [`stationhouse-requests/`](stationhouse-requests/) says how to ask for one.
 
-Automatic runs will start with model evaluations made with Inspect, in small runs. Lie detectors for OpenAudit's Varied Deception harness come after that. These can't run yet:
+**Give each experiment a subtask of its own.** A task can have one new request every three days, so two people who use the same task would hold each other up. Join the task, add a subtask on its page, and name the subtask's number in your pull request.
+
+Automatic runs take model evaluations made with Inspect, and lie detectors for OpenAudit's Varied Deception harness, on two small models at first. These can't run yet:
 
 - Evaluations that start their own Docker containers
 - Sparse autoencoders, and methods for any other harness than Varied Deception
+- Lie detectors that call a model over an API
 - Tasks of the Inspect Evals package that need Docker or load something from outside Hugging Face, or that are from another release than `inspect-evals==0.22.0`, the one that OpenAudit uses
 
 You can still send all of these to OpenAudit directly.
 
-For now, a person at Stationhouse decides on each run, and you ask for one as described below.
+For a run that automatic runs can't take, a person at Stationhouse decides, and you ask as described below.
 
 ## Ask for compute
 

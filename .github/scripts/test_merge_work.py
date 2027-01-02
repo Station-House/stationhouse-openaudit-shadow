@@ -1,7 +1,9 @@
 """python3 -m unittest discover -s .github/scripts"""
 
 import os
+import re
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -49,6 +51,26 @@ class MergeWork(unittest.TestCase):
         self.write({"agents.md": "A newer guide"})
         self.commit()
         self.assertEqual(merge_work.problems("workshop", "work"), [])
+
+    def run_script(self, files):
+        self.write(files)
+        self.commit()
+        with tempfile.TemporaryDirectory() as out:
+            note, output = Path(out, "note.md"), Path(out, "output")
+            subprocess.run([sys.executable, merge_work.__file__, "workshop", "work", str(note)], check=True, capture_output=True, env={**os.environ, "GITHUB_OUTPUT": str(output)})
+            return output.read_text(), note.exists()
+
+    def test_a_request_for_an_automatic_run_isnt_merged_and_gets_no_comment(self):
+        request = {"stationhouse-requests/my-eval/request.yaml": "x", "stationhouse-requests/my-eval/DESIGN.md": "x", "submissions/evals/my-eval/task.py": "pass"}
+        self.assertEqual(self.run_script(request), ("merge=never\n", False))
+        self.assertNotEqual(merge_work.problems("workshop", "work"), [])
+
+    def test_a_request_file_in_another_place_waits_with_a_comment(self):
+        self.assertEqual(self.run_script({f"{WORK}/request.yaml": "x"}), ("merge=false\n", True))
+
+    def test_the_workflow_acts_on_true_and_false_only(self):
+        workflow = Path(merge_work.__file__).parents[1].joinpath("workflows/merge-work.yml").read_text()
+        self.assertEqual(re.findall(r"outputs\.merge (.*)", workflow), ["== 'true'", "== 'false'"])
 
     def test_a_conflict_waits(self):
         self.write({f"{WORK}/items.jsonl": "mine\n"})
