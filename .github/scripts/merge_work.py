@@ -12,6 +12,8 @@ import sys
 
 from work_in_progress import has_key
 
+# A request for an automatic run (stationhouse-requests/README.md). Stationhouse reads it from the open pull request, and answers there.
+RUN_REQUEST = re.compile(r"stationhouse-requests/[^/]+/request\.yaml")
 FOLDER = re.compile(r"work-in-progress/([a-z0-9][a-z0-9-]{1,59})/(.+)")
 MAX_FILES, MAX_FILE, MAX_TOTAL = 100, 1_000_000, 5_000_000
 # Coding agents read these as instructions, wherever they are.
@@ -31,6 +33,13 @@ def merged(base, head):
         return None
     result.check_returncode()
     return result.stdout.decode().strip()
+
+
+def is_run_request(base, head):
+    """If the pull request asks for an automatic run: it's right as it is, it never merges, and it needs no comment from here."""
+    tree = merged(base, head)
+    paths = git("diff", "--name-only", "--no-renames", "-z", base, tree).decode("utf-8", "replace").split("\0") if tree else []
+    return any(RUN_REQUEST.fullmatch(path) for path in paths)
 
 
 def problems(base, head):
@@ -81,6 +90,12 @@ def problems(base, head):
 
 
 if __name__ == "__main__":
+    if is_run_request(sys.argv[1], sys.argv[2]):
+        # Neither true nor false: the workflow doesn't merge it, and says nothing.
+        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            out.write("merge=never\n")
+        print("It's a request for an automatic run.")
+        sys.exit()
     why = problems(sys.argv[1], sys.argv[2])
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
         out.write(f"merge={'false' if why else 'true'}\n")

@@ -364,7 +364,8 @@ Use it after a task is posted, when a helper adds their piece, and when the work
 | Not finished: for example, no run on a real model yet, placeholders such as `TODO`, or parts that are missing | `work-in-progress/<name>/`: this section | `workshop` |
 | Not finished, and the person wants opinions on it | The same. Write the questions in its `README.md` and in a comment on the task | `workshop` |
 | Finished, with results, and ready for a review | `submissions/`: see "Stationhouse: review in the shadow repo" | `main` |
-| A request for compute | See "Stationhouse: ask for compute" | `main` |
+| A request for an automatic run | `stationhouse-requests/<name>/` and a copy of the submission's folder: see "Stationhouse: the Experimentation Wizard and auto-run" | `workshop`. It never merges |
+| Compute that a person decides on | See "Stationhouse: ask for compute" | `main` |
 
 If you are not sure, it is not finished. Checks that pass do not make it finished. If unfinished work is already in a pull request to `main` and it is not a request for compute, move it: do the steps below, then close that pull request with a link to the new one (ask the person first).
 

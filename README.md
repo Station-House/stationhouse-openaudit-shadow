@@ -14,6 +14,8 @@ flowchart TD
     B -->|Not finished yet?| W[Put it in work-in-progress, on workshop]
     W -->|Others add to it| B
     B -->|Ready for a review, or needs compute| D[Open a pull request to main here]
+    D -->|Wants an automatic run?| R[Ask with a second, small pull request to workshop]
+    R -->|Results| B
     D -->|Add fixes and results| B
     D -->|Finished| E[Send the same branch to OpenAudit]
 ```
@@ -49,7 +51,7 @@ flowchart TD
 
 4. **Not finished yet? Put it in [`work-in-progress/`](#the-workshop-folder)**, with a pull request to `workshop`, not to `main`. This is optional when you work alone.
 
-5. **Open a pull request to `main` here** when the work is finished and you want a review, or when you need compute.
+5. **Open a pull request to `main` here** when the work is finished and you want a review, or when you need compute. [An automatic run](#want-us-to-run-your-experiment) is asked for with a second, small one to `workshop`.
 
 6. **Send it to OpenAudit** when it's ready.
 
