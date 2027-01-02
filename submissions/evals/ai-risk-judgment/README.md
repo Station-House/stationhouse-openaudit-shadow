@@ -100,7 +100,7 @@ Code reads the five numbers; there is no judge model. A rating becomes a value f
 
 - Real model runs, and a check of how much the wording changes the ratings.
 - The dataset on Hugging Face, and the authors' permission for the human ratings.
-- `submission.json`, with the contamination plan.
+- The contamination plan in `submission.json` is a draft: no canary string or held-out split yet.
 - A second part with real AI incidents and human incident assessments.
 
 ## Help

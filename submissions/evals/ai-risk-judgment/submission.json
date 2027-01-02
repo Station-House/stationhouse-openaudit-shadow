@@ -1,0 +1,16 @@
+{
+  "schema": "openaudit.eval-submission/1",
+  "slug": "ai-risk-judgment",
+  "kind": "new",
+  "authors": [{ "name": "Laura Bocek" }],
+  "contact": "laura@stationhouse.ai",
+  "license": "Apache-2.0",
+  "links": [
+    {
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2412.01459",
+      "title": "Perception Gaps in Risk, Benefit, and Value Between Experts and Public Challenge Socially Accepted AI (source of the items and human ratings)"
+    }
+  ],
+  "contamination": "Draft plan: the dataset is not uploaded yet. The 71 topics and the average human ratings are already public in the survey paper (arXiv 2412.01459), so models may have seen them, and we cannot keep them out of training data. Before the upload, we plan to put a canary string in each row and in the dataset card, and to use gated access on Hugging Face (automatic approval) to keep crawlers out. There is no held-out split yet. Run logs will not be public."
+}
