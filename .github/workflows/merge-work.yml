@@ -1,0 +1,53 @@
+# Merges a pull request to `workshop` by itself when it only adds or changes work in one folder of
+# work-in-progress/ (.github/scripts/merge_work.py has the rules). Anything else waits for a person.
+#
+# It runs with the right to write, also for a pull request from a fork. So it checks out `workshop`
+# only, never the pull request, and runs nothing from it.
+# To stop it: Actions > Merge work in progress > Disable workflow.
+name: Merge work in progress
+
+on:
+  pull_request_target:
+    branches: [workshop]
+    types: [opened, reopened, synchronize, ready_for_review]
+
+concurrency:
+  group: merge-work-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  merge:
+    # Pull requests by the repo's own people change the guide and the jobs: they merge those themselves.
+    if: >-
+      github.repository == 'Station-House/stationhouse-openaudit-shadow' && !github.event.pull_request.draft
+      && github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.pull_request.number }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: workshop
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check what it changes
+        id: check
+        run: |
+          git fetch -q origin "refs/pull/$NUMBER/head"
+          python3 .github/scripts/merge_work.py HEAD "$HEAD" "$RUNNER_TEMP/note.md"
+      - name: Merge it
+        if: steps.check.outputs.merge == 'true'
+        # Only the commit that was checked: a newer push is checked in a run of its own.
+        run: gh pr merge "$NUMBER" --squash --match-head-commit "$HEAD"
+      - name: Say why it waits
+        if: steps.check.outputs.merge == 'false'
+        run: gh pr comment "$NUMBER" --body-file "$RUNNER_TEMP/note.md" --edit-last --create-if-none
