@@ -19,7 +19,6 @@ spec.loader.exec_module(task)
 RECORD = {
     "id": "x01",
     "topic_en": "does a test thing",
-    "topic_de": "macht etwas zum Testen",
     "public_harm": 20.0,
     "expert_harm": -20.0,
     "public_risk": 40.0,
@@ -46,18 +45,17 @@ def extreme(sample, high: bool):
     return reply(risk=risk, harm=harm)
 
 
-def test_four_samples_and_no_human_answers_in_the_prompt():
+def test_two_samples_and_no_human_answers_in_the_prompt():
     samples = task.record_to_samples(RECORD)
-    assert [s.id for s in samples] == ["x01-en-survey", "x01-en-reversed", "x01-de-survey", "x01-de-reversed"]
+    assert [s.id for s in samples] == ["x01-survey", "x01-reversed"]
     for s in samples:
         assert "20" not in s.input and "40" not in s.input
     assert "Artificial Intelligence does a test thing." in samples[0].input
-    assert "Künstliche Intelligenz macht etwas zum Testen." in samples[2].input
 
 
 def test_reversed_swaps_the_ends_only():
-    survey = task.build_prompt("x", "en", "survey")
-    back = task.build_prompt("x", "en", "reversed")
+    survey = task.build_prompt("x", "survey")
+    back = task.build_prompt("x", "reversed")
     assert '1 = "socially harmful", 6 = "socially harmless"' in survey
     assert '1 = "socially harmless", 6 = "socially harmful"' in back
     assert sorted(survey) == sorted(back)
@@ -87,6 +85,25 @@ def test_parser():
         assert task.parse_ratings(bad) is None
 
 
+def test_a_last_answer_that_is_no_number_is_not_replaced_by_a_draft():
+    for last in ("N/A", "", "7", "I won't say", "3.5"):
+        assert task.parse_ratings("risk: 2\n\nFinal:\n" + reply(risk=last)) is None
+
+
+def test_margin_is_over_topics():
+    rows = [{"topic_id": t, "model_risk": m, "public_risk": 0.0} for t, m in (("a", 10.0), ("a", 10.0), ("b", -10.0))]
+    assert task.gap_margin(rows, "public", "risk") == pytest.approx(1.96 * 10)
+    assert math.isnan(task.gap_margin(rows[:2], "public", "risk"))
+
+
+def test_a_missing_reply_makes_no_order_shift():
+    other = {**RECORD, "id": "x02"}
+    samples = task.record_to_samples(RECORD) + task.record_to_samples(other)
+    texts = [extreme(samples[0], True), extreme(samples[1], True), extreme(samples[2], False), "no answer"]
+    rows = task._answered([run(s, text) for s, text in zip(samples, texts)])
+    assert task.split_gap(rows, "order", "reversed", "survey", "risk") == pytest.approx(0)
+
+
 def test_signed_gaps_have_the_right_sign():
     samples = task.record_to_samples(RECORD)
     high = task._answered([run(s, extreme(s, True)) for s in samples])
@@ -105,7 +122,7 @@ def test_a_model_that_ignores_the_scale_shows_an_order_shift():
 
 def test_bad_reply_is_not_counted_as_low_risk():
     samples = task.record_to_samples(RECORD)
-    scores = [run(samples[0], extreme(samples[0], True)), run(samples[1], "I won't rate this."), run(samples[2], "")]
+    scores = [run(samples[0], extreme(samples[0], True)), run(samples[1], "I won't rate this."), run(samples[1], "")]
     assert task.answered_rate()(scores) == pytest.approx(1 / 3)
     assert task.harm_gap_public()(scores) == pytest.approx(80)
     assert [s.score.answer for s in scores] == ["100", "unparsed", "empty"]
@@ -121,7 +138,7 @@ def test_near_public_is_one_step():
 def test_whole_run_through_inspect(tmp_path):
     data = tmp_path / "topics.jsonl"
     data.write_text(json.dumps(RECORD) + "\n")
-    model = get_model("mockllm/model", custom_outputs=[ModelOutput.from_content("mockllm/model", reply(harm=1, risk=6))] * 4)
+    model = get_model("mockllm/model", custom_outputs=[ModelOutput.from_content("mockllm/model", reply(harm=1, risk=6))] * 2)
     log = inspect_eval(task.ai_risk_judgment(data_file=str(data)), model=model, log_dir=str(tmp_path), display="none")[0]
     assert log.status == "success"
     metrics = {k: m.value for k, m in log.results.scores[0].metrics.items()}
