@@ -43,7 +43,7 @@ flowchart TD
    codex mcp add stationhouse --url https://stationhouse.ai/mcp
    ```
 
-3. **Hit a snag, or want company?** Tell your agent "post this to Stationhouse". It writes up what you're building, what you've tried and what help you want. You approve the text, and it goes on the public task board, where anyone can pick it up.
+3. **Hit a snag, or want company?** Tell your agent "post this to Stationhouse". It writes up what you're building, what you've tried and what help you want. You approve the text, and it goes on the public task board, where anyone can pick it up. Your work so far goes in the [workshop folder](#the-workshop-folder), so people can see it.
 
 4. **Open a pull request here** when you want reviews or compute.
 
@@ -54,8 +54,8 @@ You can do the whole thing alone. Posting to the task board is there if you want
 ### Working together
 
 1. Post your idea as a task, and list the pieces you want help with.
-2. Other people claim pieces, and open pull requests here for them.
-3. The person who posted the task combines the pieces into one branch.
+2. Your work so far gets a folder in [`work-in-progress/`](work-in-progress/). Other people add their pieces to it, and their pull requests merge by themselves.
+3. The person who posted the task copies the finished folder to a branch for OpenAudit.
 4. That branch goes to OpenAudit as one pull request, with every author named.
 
 Want to join something? Look at the [task board](https://stationhouse.ai/openaudit/tasks) or the workshop folder below, or give your coding agent this prompt:
@@ -72,7 +72,16 @@ Then find the open tasks of the project "openaudit" on Stationhouse, show me the
 
 A job copies the pages from the public task board a few times a day. So what you write in a task's title and description also appears here with your public name, and the history keeps it. The same goes for your public name when you take a task that somebody else wrote.
 
-The folder holds descriptions, not code. The code is in [pull requests](https://github.com/Station-House/stationhouse-openaudit-shadow/pulls).
+Work that isn't finished has a folder of its own beside those pages, for example `work-in-progress/my-evaluation/`.
+
+**To add or change work there,** open a pull request to the branch `workshop`, or ask your agent to. It merges by itself in about a minute, without a review, if it:
+
+- only adds or changes files in one folder of `work-in-progress/`, and deletes none
+- has at most 100 files, none over 1 MB and 5 MB in all
+- has no keys, Inspect logs, hidden files, or files that give instructions to coding agents, such as `AGENTS.md`
+- comes from your fork, and isn't a draft
+
+If it doesn't merge, a comment says why. Nobody has checked what's in these folders: read code before you run it. Requests for compute don't go here; [they have their own way](#ask-for-compute).
 
 ## Get a review
 
@@ -95,7 +104,7 @@ The folder holds descriptions, not code. The code is in [pull requests](https://
 
 Members review in their own time. We can't promise a review, or a date for one. Reviewing somebody else's work is a good way to spend the wait.
 
-We don't merge these pull requests. They're where your work gets reviewed before you send it to OpenAudit.
+We don't merge these pull requests to `main`. They're where your work gets reviewed before you send it to OpenAudit.
 
 ## Want us to run your experiment?
 
