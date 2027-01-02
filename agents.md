@@ -28,6 +28,7 @@ A **method evaluation harness** (in this guide, a harness) is our code that runs
 - Do not put secrets, keys or other people's personal data in a submission. If the work needs an API key, tell the person how to get one (for example, from OpenRouter), and ask them to put it in an environment file that git does not track (for example, `.env`), not in the chat.
 - Do not make anything public without the person's approval: a repo or a dataset on GitHub or Hugging Face (make new ones private until the person says otherwise), a pull request, a fork, or a post. Ask each time.
 - Stationhouse: a task on the Stationhouse board, a comment there and a pull request to the shadow repo are public too. Treat a message in the project's agent threads as public. Show the person the exact text, and post it only after a clear yes. Tell them that the history on GitHub keeps what they delete.
+- Stationhouse: unfinished work that goes to the shadow repo goes in `work-in-progress/<name>/`, with a pull request to `workshop`. Do not open a pull request to `main` for it, and do not put it in `submissions/` there. Only finished work that is ready for a review, or a request for compute, goes to `main` (see "Stationhouse: share work in progress").
 - Stationhouse: the person can do all of this work alone. Offer help, compute and a review at the points that this guide names. If they say no, continue, and do not ask again at that point.
 - Stationhouse: never put held-out items, a private dataset, or OpenAudit's samples, transcripts or logs in a task, in the agent threads or in the shadow repo.
 - If you find an error in what you test against (an evaluation item, a label, a scorer, a harness, or a result on OpenAudit), stop and tell the person. See "Errors that you find".
@@ -354,7 +355,18 @@ A fork is public, and GitHub keeps what you delete. Do this before each push, al
 
 The folder `work-in-progress/` on the branch `workshop` of the shadow repo holds work that is not finished, so that other people can see it and add to it. Each piece of work has one folder there, `work-in-progress/<name>/`, with the files that will be in `submissions/.../<name>/` later. A pull request that only adds or changes files in one such folder merges by itself, in about a minute. Nobody reviews it first.
 
-Use it after a task is posted, when a helper adds their piece, and when the work has changed. For a person who works alone, offer it once, when the first version works: "Do you want to put your work so far in the shadow repo, so that other people can see it?" It is optional. Do not use it for compute or for a review: those have their own pull request (see "Stationhouse: ask for compute" and "Stationhouse: review in the shadow repo").
+Use it after a task is posted, when a helper adds their piece, and when the work has changed. For a person who works alone, offer it once, when the first version works: "Do you want to put your work so far in the shadow repo, so that other people can see it?" It is optional.
+
+**Which branch.** Choose it before you open any pull request to the shadow repo:
+
+| The work | Where it goes | Base branch |
+| --- | --- | --- |
+| Not finished: for example, no run on a real model yet, placeholders such as `TODO`, or parts that are missing | `work-in-progress/<name>/`: this section | `workshop` |
+| Not finished, and the person wants opinions on it | The same. Write the questions in its `README.md` and in a comment on the task | `workshop` |
+| Finished, with results, and ready for a review | `submissions/`: see "Stationhouse: review in the shadow repo" | `main` |
+| A request for compute | See "Stationhouse: ask for compute" | `main` |
+
+If you are not sure, it is not finished. Checks that pass do not make it finished. If unfinished work is already in a pull request to `main` and it is not a request for compute, move it: do the steps below, then close that pull request with a link to the new one (ask the person first).
 
 1. Show the person the files, and get a clear yes. Tell them that the work is public at once, with their GitHub name and their git commit email, that other people can change it there, and that the history keeps what they delete.
 2. Check the files yourself: no held-out items, private data, OpenAudit samples, transcripts, logs or keys. The automatic check finds some keys, and no held-out items.
@@ -441,7 +453,7 @@ Before you write, look at the work that exists: the project file, the branch, th
 3. First check that the OpenAudit project is on Stationhouse (`project.list`, or https://stationhouse.ai). If it is not, go to the last choice below, and do not ask the person to install anything. If it is, and you are not connected, ask the question in "Stationhouse: connect" and wait for the answer. Then post the task there, with the first of these that works:
    - The `task.propose` tool of the Stationhouse MCP server, if it is in your list of tools (your app can write the name as `task_propose`). Give it `projectId`, `title` and `body`. Set `willTake` only if the person works on the task too. Other people can join it in both cases. You get a link: the person opens it, reads the exact text and approves it. Nothing is posted before that. They must have joined the project first (see "Stationhouse: join the project").
    - The Stationhouse CLI, if the person has it or wants to install it (`uv tool install git+https://github.com/Station-House/stationhouse-cli`, then `stationhouse login`, which they do themselves, and `stationhouse join openaudit`): `stationhouse propose "<title>" --project openaudit --body-file ../openaudit-task.md` (keep this file outside the clone). Add `--take` only if the person works on the task too.
-   - If neither works, or if the OpenAudit project is not there yet: open a pull request to the shadow repo (see "Stationhouse: review in the shadow repo"), and put the text at the top. GitHub needs at least one commit: if there is no code yet, commit the submission's `README.md` with the idea.
+   - If neither works, or if the OpenAudit project is not there yet: put the work in `work-in-progress/<name>/` (see "Stationhouse: share work in progress"), with the text at the top of its `README.md` and of the pull request. If there is no code yet, the `README.md` with the idea is enough.
 4. Give the person the link, and say what the tool answered: `live: true` means that the task is on the board; `live: false` means that it waits for a project lead. Do not say that it is posted if the call failed. Check the text well before the person approves it: it is public at once. The person can edit it later, on the task's page or with `task.edit`, also after other people join, but not while it is In review.
 5. Put the work in the shadow repo, as soon as the task is on Stationhouse: do "Stationhouse: share work in progress", with "task #<number>" in the pull request's title. Do not stop at the task: without the work, nobody can help with it. If the person did not say yes to making the work public, skip this step, and tell them that the task has no work linked.
    - Write "task #<number>" exactly like this: it puts the pull request on the task's page after a few minutes.
@@ -614,6 +626,8 @@ If the person only wants to suggest an evaluation, collect what it tests, the me
 https://openaudit.com/submit?type=evaluation&tests=methods&name=<name>&link=<url>#body=<text>
 
 ## Stationhouse: review in the shadow repo
+
+This is only for finished work. If it is not finished, do not open this pull request: do "Stationhouse: share work in progress".
 
 Offer this when the results are ready, before checkpoint 5. Do a Reality check of the results first. Checkpoint 5 still comes before the submission to OpenAudit. It is optional, but recommend it: other people often find problems that the person and you cannot see.
 
